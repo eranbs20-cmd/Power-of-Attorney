@@ -763,12 +763,12 @@
         { k: 'name', hidden: true },
         { k: 'l_date1', auto: 'date', signed: true, p: 8, x0: 252, x1: 316, y: 325.5, s: 10.5, f: 'r', white: [247, 314, 321, 329] },
         { k: 'l_date2', auto: 'date', signed: true, p: 17, x0: 252, x1: 316, y: 343.5, s: 10.5, f: 'r', white: [247, 332, 321, 347] },
-        { k: 'l_date3', auto: 'date', signed: true, p: 21, x0: 223, x1: 281, y: 96.5, s: 10, f: 'r', white: [217, 85, 286, 100] },
+        { k: 'l_date3', auto: 'date', signed: true, p: 21, x0: 223, x1: 281, y: 108.5, s: 10, f: 'r', white: [217, 97, 286, 112] },
         { k: 'l_date4', auto: 'date', signed: true, p: 25, x0: 252, x1: 316, y: 424.5, s: 10.5, f: 'r', white: [247, 413, 321, 428] },
       ],
       sigs: [{ p: 8, cx: 162, y: 250, w: 100, h: 38 }, { p: 10, cx: 162, y: 664, w: 100, h: 38 }, { p: 17, cx: 162, y: 268, w: 100, h: 38 },
-             { p: 20, cx: 224, y: 721, w: 100, h: 38 }, { p: 25, cx: 162, y: 349, w: 100, h: 38 }],
-      stamps: [{ p: 8, cx: 162, y: 404, w: 68 }, { p: 17, cx: 162, y: 422, w: 68 }, { p: 21, cx: 224, y: 153, w: 68 }, { p: 25, cx: 162, y: 503, w: 68 }],
+             { p: 20, cx: 224, y: 731, w: 100, h: 38 }, { p: 25, cx: 162, y: 349, w: 100, h: 38 }],
+      stamps: [{ p: 8, cx: 162, y: 404, w: 68 }, { p: 17, cx: 162, y: 422, w: 68 }, { p: 21, cx: 224, y: 165, w: 68 }, { p: 25, cx: 162, y: 503, w: 68 }],
     },
     // ---- 55: family-court filing set for a female client (property claim p0-7, affidavit p6, attestation p7; maintenance claim
     // p8-15, affidavit p14, attestation p15; form 4 p16-19, declaration + attestation p19). One signature in 3 places;
