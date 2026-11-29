@@ -784,7 +784,7 @@
         { k: 'l_date3', auto: 'date', signed: true, p: 19, x0: 223, x1: 273, y: 499.5, s: 10, f: 'r', white: [223, 489, 273, 503] },
       ],
       sigs: [{ p: 6, cx: 162, y: 588, w: 100, h: 38 }, { p: 14, cx: 162, y: 624, w: 100, h: 38 }, { p: 19, cx: 224, y: 445, w: 100, h: 38 }],
-      stamps: [{ p: 7, cx: 123, y: 215, w: 68 }, { p: 15, cx: 123, y: 215, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }],
+      stamps: [{ p: 7, cx: 123, y: 211, w: 68 }, { p: 15, cx: 123, y: 211, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }],
     },
     // ---- 56: response with a supporting affidavit of a male declarant (company signatory), Letter, 9 pages incl. one
     // landscape page, enc:doc. Signature on his line (page index 6); on the signed copy only, the attestation date
