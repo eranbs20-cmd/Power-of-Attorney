@@ -863,6 +863,21 @@
       sigs: [{ p: 3, cx: 162, y: 128.5, w: 100, h: 38 }, { p: 5, cx: 162, y: 331, w: 100, h: 38 }, { p: 9, cx: 224, y: 667, w: 100, h: 36 }, { p: 11, cx: 163, y: 694, w: 100, h: 34 }],
       stamps: [{ p: 3, cx: 258, y: 318, w: 62 }, { p: 5, cx: 258, y: 520.5, w: 62 }, { p: 10, cx: 130, y: 154, w: 58 }],
     },
+    // ---- 61: corrected set of 55 (property claim, maintenance claim, form 4), A4, 20 pages, enc:doc. The property
+    // affidavit moved whole to page index 7 (client line, attestation and stamp on the same page); the rest as in 55.
+    61: {
+      key: 'famSet3', file: 'enc:doc', encFile: true, title: 'תביעה רכושית, תביעת מזונות והרצאת פרטים (טופס 4), נוסח מתוקן',
+      confirm: 'קראתי את כל המסמכים במלואם, על כל עמודיהם, ואני מאשרת שתוכן התצהירים וההצהרות נכון.',
+      intro: 'אלה המסמכים שיוגשו לבית המשפט לענייני משפחה, בנוסח מתוקן: התביעה הרכושית, תביעת המזונות והרצאת הפרטים (טופס 4). קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בשני התצהירים ובטופס 4.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 325, s: 10.5, f: 'r', white: [258, 314, 312, 329] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 15, x0: 258, x1: 312, y: 118, s: 10.5, f: 'r', white: [258, 107, 312, 122] },
+        { k: 'l_date3', auto: 'date', signed: true, p: 19, x0: 223, x1: 273, y: 499.5, s: 10, f: 'r', white: [223, 489, 273, 503] },
+      ],
+      sigs: [{ p: 7, cx: 162, y: 250, w: 100, h: 38 }, { p: 14, cx: 162, y: 624, w: 100, h: 38 }, { p: 19, cx: 224, y: 445, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 123, y: 418, w: 68 }, { p: 15, cx: 123, y: 211, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
