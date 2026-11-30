@@ -892,6 +892,32 @@
       sigs: [{ p: 6, cx: 162, y: 320, w: 100, h: 38 }],
       stamps: [{ p: 6, cx: 162, y: 477, w: 68 }],
     },
+    // ---- 63: urgent interim-maintenance request (6 pages, affidavit + attestation on page index 5) followed by the
+    // claimant's form 4 (4 pages, affidavit + attestation on page index 9), female declarant, Letter, enc:doc.
+    // The client fills the number of rooms (form 4, page index 7). On the signed copy only, the attestation dates
+    // fill the "___.12.2026" blanks and the lawyer stamp sits on the lawyer's lines.
+    63: {
+      key: 'mezZmF4', file: 'enc:doc', encFile: true, title: 'בקשה דחופה למזונות זמניים והרצאת פרטים (טופס 4)',
+      confirm: 'קראתי את הבקשה ואת הרצאת הפרטים במלואן, על כל עמודיהן, ואני מאשרת שתוכן התצהירים נכון. ידוע לי שאני חותמת על תצהיר, ושאם לא אומר את האמת אהיה צפויה לעונשים הקבועים בחוק.',
+      intro: 'זו הבקשה למזונות שתוגש לבית המשפט, ואחריה הרצאת הפרטים. התצהירים שלך בעמוד 6 ובעמוד 10. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), מלאי את מספר החדרים בבית, סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בשני התצהירים.',
+      askTitle: 'פרט אחד להשלמה',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'rooms', ask: 'כמה חדרים יש בבית של אמך בדימונה? (מספר)', req: true, p: 7, x0: 170, x1: 214, y: 717, s: 10.5, f: 'r', white: [184, 706, 201, 721] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 5, x0: 190, x1: 244, y: 352.3, s: 11, f: 'r', white: [190, 341, 244, 356] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 9, x0: 230, x1: 280, y: 210, s: 10.5, f: 'r', white: [230, 199.5, 280, 213.5] },
+        { k: 'c_line1', fixed: 'המצהירה אישרה, לפני חתימתה, כי קראה את כל המסמך במלואו, על כל עמודיו, וכי תוכן תצהיריה נכון.', signed: true,
+          p: 5, x1: 540, y: 495, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_label1', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 5, x1: 540, y: 511, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date1', auto: 'date', signed: true, p: 5, x1: 413, y: 511, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_line2', fixed: 'המצהירה אישרה, לפני חתימתה, כי קראה את כל המסמך במלואו, על כל עמודיו, וכי תוכן תצהיריה נכון.', signed: true,
+          p: 9, x1: 540, y: 425, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_label2', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 9, x1: 540, y: 441, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date2', auto: 'date', signed: true, p: 9, x1: 413, y: 441, s: 10.5, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 5, cx: 202, y: 270, w: 100, h: 38 }, { p: 9, cx: 224, y: 154, w: 100, h: 38 }],
+      stamps: [{ p: 5, cx: 162, y: 446, w: 68 }, { p: 9, cx: 224, y: 282, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
