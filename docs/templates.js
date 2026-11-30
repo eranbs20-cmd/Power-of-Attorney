@@ -878,6 +878,20 @@
       sigs: [{ p: 7, cx: 162, y: 250, w: 100, h: 38 }, { p: 14, cx: 162, y: 624, w: 100, h: 38 }, { p: 19, cx: 224, y: 445, w: 100, h: 38 }],
       stamps: [{ p: 7, cx: 123, y: 418, w: 68 }, { p: 15, cx: 123, y: 211, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }],
     },
+    // ---- 62: response to a temporary-maintenance request with the respondent's affidavit (male), Letter, 20 pages
+    // incl. annexes, enc:doc. Signature on his line (page index 6); on the signed copy only, the attestation date fills
+    // the "ביום __________" blank and the lawyer stamp sits on the lawyer's line.
+    62: {
+      key: 'respMezM', file: 'enc:doc', encFile: true, title: 'תגובה לבקשה למזונות זמניים, תצהיר ונספחים',
+      confirm: 'קראתי את התגובה, את התצהיר ואת הנספחים במלואם, על כל עמודיהם, ואני מאשר שתוכן התצהיר נכון. ידוע לי שאני חותם על תצהיר, ושאם לא אומר את האמת אהיה צפוי לעונשים הקבועים בחוק.',
+      intro: 'זו התגובה שתוגש לבית המשפט, והתצהיר שלך בעמוד 7. קרא את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בתצהיר.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 6, x0: 188, x1: 238.5, y: 392.8, s: 11, f: 'r', white: [187, 382.8, 239, 397.8] },
+      ],
+      sigs: [{ p: 6, cx: 162, y: 320, w: 100, h: 38 }],
+      stamps: [{ p: 6, cx: 162, y: 477, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
