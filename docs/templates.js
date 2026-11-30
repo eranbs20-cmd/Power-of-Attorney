@@ -830,6 +830,22 @@
       sigs: [{ p: 3, cx: 162, y: 128.5, w: 100, h: 38 }, { p: 5, cx: 162, y: 227.5, w: 100, h: 38 }, { p: 9, cx: 224, y: 667, w: 100, h: 36 }],
       stamps: [{ p: 3, cx: 258, y: 318, w: 62 }, { p: 5, cx: 258, y: 417, w: 62 }, { p: 10, cx: 130, y: 132, w: 58 }],
     },
+    // ---- 59: Tchiya, family court 30.11.2026 re-sign after header tab fix: affidavits p0-3 / p4-5, form 4 p6-10 (attorney block moved to p10 top).
+    59: {
+      key: 'famTch2', file: 'enc:doc', encFile: true, title: 'תצהירים והרצאת פרטים לבית המשפט לענייני משפחה (גרסה מתוקנת)',
+      confirm: 'קראתי את כל המסמכים במלואם, על כל עמודיהם, ואני מאשרת שתוכן התצהירים והרצאת הפרטים נכון.',
+      intro: 'אלה אותם שני תצהירים והרצאת הפרטים (טופס 4) שחתמת עליהם אתמול. התוכן לא השתנה; תיקנו רק את העיצוב של הכותרות. קראי את העמודים, סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בשלושת המקומות הנדרשים.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_date1', auto: 'date', signed: true, p: 3, x0: 443, x1: 503, y: 168.5, s: 10.5, f: 'r', white: [440, 156.5, 506, 172] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 3, x0: 189, x1: 249, y: 240.5, s: 10.5, f: 'r', white: [186, 228.5, 252, 244] },
+        { k: 'c_date2', auto: 'date', signed: true, p: 5, x0: 443, x1: 503, y: 267.5, s: 10.5, f: 'r', white: [440, 255.5, 506, 271] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 5, x0: 189, x1: 249, y: 339.5, s: 10.5, f: 'r', white: [186, 327.5, 252, 343] },
+        { k: 'l_date3', auto: 'date', signed: true, p: 10, x0: 212, x1: 268, y: 86, s: 10.5, f: 'r', white: [209, 75, 271, 89.5] },
+      ],
+      sigs: [{ p: 3, cx: 162, y: 128.5, w: 100, h: 38 }, { p: 5, cx: 162, y: 227.5, w: 100, h: 38 }, { p: 9, cx: 224, y: 667, w: 100, h: 36 }],
+      stamps: [{ p: 3, cx: 258, y: 318, w: 62 }, { p: 5, cx: 258, y: 417, w: 62 }, { p: 10, cx: 130, y: 154, w: 58 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
