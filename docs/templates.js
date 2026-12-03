@@ -993,6 +993,23 @@
       sigs: [{ p: 3, cx: 162, y: 349, w: 100, h: 38 }],
       stamps: [{ p: 3, cx: 162, y: 503, w: 68 }],
     },
+    // ---- 70: complete filing signed by a male declarant (Mordov, urgent enforcement request, 3.12.2026), enc:doc,
+    // Letter, 12 pages; affidavit on page index 4, lawyer's confirmation on the same page. Coordinates from pdftotext -bbox.
+    70: {
+      key: 'fullM70', file: 'enc:doc', encFile: true, title: 'בקשה דחופה לאכיפת החלטה, כולל תצהיר ונספחים',
+      confirm: 'קראתי את כל המסמך במלואו, על כל עמודיו, ואני מאשר שתוכן התצהיר נכון.',
+      intro: 'זה המסמך המלא שיוגש לבית המשפט: הבקשה, התצהיר שלך והנספחים. קרא את כל העמודים עד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם כל העובדות נכונות, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בתצהיר. אם משהו לא נכון, אל תחתום ותכתוב לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 4, x0: 184, x1: 244, y: 469.5, s: 10.5, f: 'r', white: [182, 458, 246, 473] },
+        { k: 'c_line', fixed: 'המצהיר אישר, לפני חתימתו, כי קרא את כל המסמך במלואו, על כל עמודיו, וכי תוכן תצהירו נכון.', signed: true,
+          p: 4, x1: 540, y: 690, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_label', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 4, x1: 540, y: 706, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date', auto: 'date', signed: true, p: 4, x1: 413, y: 706, s: 10.5, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 4, cx: 162, y: 395, w: 95, h: 38 }],
+      stamps: [{ p: 4, cx: 162, y: 534, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
