@@ -1085,6 +1085,66 @@
       sigs: [{ p: 4, cx: 162, y: 417, w: 100, h: 38 }, { p: 5, cx: 162, y: 341.5, w: 100, h: 38 }],
       stamps: [{ p: 4, cx: 123, y: 585, w: 68 }],
     },
+    // A4. ורוניקה פטרסקו, נוסח 4.12.2026 עם טבלאות צרכים, בלי דף אישור קריאה (שנחתם בנפרד כמסמך פנימי).
+    76: {
+      key: 'vaRech', file: 'enc:doc', encFile: true, title: 'תביעה רכושית',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זהו כתב התביעה הרכושית (איזון משאבים, פירוק שיתוף בדירה ודמי שימוש), שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea privind bunurile (echilibrarea bunurilor, partajul apartamentului și plata pentru folosință), care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 236, x1: 290, y: 325.3, s: 10.5, f: 'r', white: [236, 314, 290, 329.5] },
+      ],
+      sigs: [{ p: 7, cx: 153.6, y: 250.4, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 115, y: 418, w: 68 }],
+    },
+    // A4. ורוניקה פטרסקו, נוסח 4.12.2026 עם טבלאות צרכים, בלי דף אישור קריאה (שנחתם בנפרד כמסמך פנימי).
+    77: {
+      key: 'vaMezo', file: 'enc:doc', encFile: true, title: 'תביעת מזונות לקטין',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זהו כתב התביעה למזונות הקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 236, x1: 290, y: 325.3, s: 10.5, f: 'r', white: [236, 314, 290, 329.5] },
+      ],
+      sigs: [{ p: 7, cx: 153.6, y: 250.4, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 115, y: 418, w: 68 }],
+    },
+    // A4. ורוניקה פטרסקו, נוסח 4.12.2026 עם טבלאות צרכים, בלי דף אישור קריאה (שנחתם בנפרד כמסמך פנימי).
+    78: {
+      key: 'vaTofes4', file: 'enc:doc', encFile: true, title: 'הרצאת פרטים (טופס 4)',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זהו טופס 4, הרצאת הפרטים בתביעת המזונות, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este formularul 4, declarația de detalii din cererea de pensie de întreținere, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 3, x0: 214.7, x1: 264.7, y: 338.1, s: 10, f: 'r', white: [214.7, 327.6, 264.7, 341.6] },
+      ],
+      sigs: [{ p: 3, cx: 215.7, y: 283.6, w: 100, h: 38 }],
+      stamps: [{ p: 3, cx: 119.7, y: 416.6, w: 68 }],
+    },
+    // A4. ורוניקה פטרסקו, נוסח 4.12.2026 עם טבלאות צרכים, בלי דף אישור קריאה (שנחתם בנפרד כמסמך פנימי).
+    79: {
+      key: 'vaZmani', file: 'enc:doc', encFile: true, title: 'בקשה למזונות זמניים',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זהו הבקשה למזונות זמניים לקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere provizorie pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 4, x0: 236, x1: 290, y: 325.3, s: 10.5, f: 'r', white: [236, 314, 290, 329.5] },
+      ],
+      sigs: [{ p: 4, cx: 153.6, y: 250.4, w: 100, h: 38 }],
+      stamps: [{ p: 4, cx: 115, y: 418, w: 68 }],
+    },
+    // אישור קריאה והבנה פנימי לארבעת המסמכים, בעברית וברומנית. לא מוגש לבית המשפט.
+    80: {
+      key: 'vaConf', file: 'enc:doc', encFile: true, title: 'אישור קריאה והבנה (מסמך פנימי)',
+      confirm: "קראתי במלואם את ארבעת המסמכים והבנתי את תוכנם, אף שהם כתובים בעברית. / Am citit integral cele patru documente și am înțeles conținutul lor, deși sunt redactate în limba ebraică.",
+      intro: "זהו אישור פנימי בין המשרד לבינך, והוא לא מוגש לבית המשפט: את מאשרת שקראת את ארבעת המסמכים והבנת אותם. / Aceasta este o confirmare internă între birou și dumneavoastră, care nu se depune la instanță: confirmați că ați citit și ați înțeles cele patru documente.",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 0, x0: 109, x1: 162, y: 431, s: 10.5, f: 'r', white: [109, 419.8, 162, 434.8] },
+      ],
+      sigs: [{ p: 0, cx: 153.6, y: 364, w: 100, h: 38 }],
+      stamps: [],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
