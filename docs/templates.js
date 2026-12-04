@@ -1053,11 +1053,11 @@
       intro: "זה כתב התביעה למזונות הקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
       fields: [
         { k: 'name', hidden: true },
-        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 118, s: 10.5, f: 'r', white: [258, 107, 312, 122] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 406.3, s: 10.5, f: 'r', white: [258, 395.3, 312, 410.3] },
         { k: 'l_dconf', auto: 'date', signed: true, p: 8, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
       ],
-      sigs: [{ p: 6, cx: 162, y: 624, w: 100, h: 38 }, { p: 8, cx: 162, y: 341.5, w: 100, h: 38 }],
-      stamps: [{ p: 7, cx: 123, y: 211, w: 68 }],
+      sigs: [{ p: 7, cx: 162, y: 331.5, w: 100, h: 38 }, { p: 8, cx: 162, y: 341.5, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 123, y: 499.5, w: 68 }],
     },
     // ---- 74: ורוניקה פטרסקו, הרצאת פרטים (טופס 4), בנוסח המתוקן, ובסופו דף אישור קריאה והבנה בעברית וברומנית (enc:doc).
     74: {
@@ -1079,11 +1079,11 @@
       intro: "זה הבקשה למזונות זמניים לקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere provizorie pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
       fields: [
         { k: 'name', hidden: true },
-        { k: 'l_date1', auto: 'date', signed: true, p: 3, x0: 258, x1: 312, y: 491.5, s: 10.5, f: 'r', white: [258, 480.5, 312, 495.5] },
-        { k: 'l_dconf', auto: 'date', signed: true, p: 4, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 4, x0: 258, x1: 312, y: 491.5, s: 10.5, f: 'r', white: [258, 480.5, 312, 495.5] },
+        { k: 'l_dconf', auto: 'date', signed: true, p: 5, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
       ],
-      sigs: [{ p: 3, cx: 162, y: 417, w: 100, h: 38 }, { p: 4, cx: 162, y: 341.5, w: 100, h: 38 }],
-      stamps: [{ p: 3, cx: 123, y: 585, w: 68 }],
+      sigs: [{ p: 4, cx: 162, y: 417, w: 100, h: 38 }, { p: 5, cx: 162, y: 341.5, w: 100, h: 38 }],
+      stamps: [{ p: 4, cx: 123, y: 585, w: 68 }],
     },
   };
   root.SIGN_TEMPLATES = T;
