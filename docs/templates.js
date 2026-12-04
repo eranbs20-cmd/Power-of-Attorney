@@ -1145,6 +1145,19 @@
       sigs: [{ p: 0, cx: 153.6, y: 364, w: 100, h: 38 }],
       stamps: [],
     },
+    // ---- 81: maintenance claim of a female client (family court, Letter, 8 pages, enc:doc). Affidavit on page index 7:
+    // her signature above her line, auto date in the attestation, lawyer stamp on his line.
+    81: {
+      key: 'mezClaimF8', file: 'enc:doc', encFile: true, title: 'כתב תביעה למזונות ותצהיר',
+      confirm: 'קראתי את המסמך במלואו, על כל עמודיו, ואני מאשרת שכל העובדות שבו נכונות.',
+      intro: 'זו תביעת המזונות שלך, עם התצהיר. קראי את כל העמודים עד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם כל העובדות נכונות, סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון, אל תחתמי ותכתבי לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 256, x1: 306, y: 312, s: 10.5, f: 'r', white: [255, 300.5, 307.5, 315.5] },
+      ],
+      sigs: [{ p: 7, cx: 162, y: 236.5, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 162, y: 378, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
