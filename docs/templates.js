@@ -1010,6 +1010,29 @@
       sigs: [{ p: 4, cx: 162, y: 395, w: 95, h: 38 }],
       stamps: [{ p: 4, cx: 162, y: 534, w: 68 }],
     },
+    // ---- 71: joint power of attorney of two clients (grandparents' contact claim), A4, 1 page, enc:doc, two-step:
+    // the wife signs first and forwards a link to her husband; on the completed copy: date on the "ולראיה" line and lawyer stamp.
+    71: {
+      key: 'poaJoint', file: 'enc:doc', encFile: true, title: 'ייפוי כוח', twoStep: true,
+      noun: 'ייפוי הכוח', nounTo: 'לייפוי הכוח',
+      hint2: 'קרא את ייפוי הכוח, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין".',
+      parties: [
+        { k: 'name', g: 'f',
+          intro: 'זה ייפוי הכוח המשותף לך ול{other}. קראי אותו עד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור ולחצי "חתימה". אחר כך לחצי "שלח ל{other} לחתימה" ובחרי את {other} בוואטסאפ. אחרי שגם הוא יחתום, ייפוי הכוח החתום יישלח לעורך הדין.',
+          confirm: 'קראתי את ייפוי הכוח במלואו, ואני מאשרת את תוכנו.',
+          sigs: [{ cx: 297.5, y: 677, w: 120, h: 45 }], dateLine: { cx: 297.5, y: 708 } },
+        { k: 'name2', g: 'm',
+          intro: '{other} כבר חתמה על ייפוי הכוח. קרא אותו עד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין".',
+          confirm: 'קראתי את ייפוי הכוח במלואו, ואני מאשר את תוכנו.',
+          sigs: [{ cx: 470, y: 677, w: 120, h: 45 }], dateLine: { cx: 470, y: 708 } },
+      ],
+      fields: [
+        { k: 'name', hidden: true }, { k: 'name2', hidden: true },
+        { k: 'date', auto: 'date', final: true, x0: 343, x1: 395, y: 617, s: 11 },
+      ],
+      sigs: [],
+      stamps: [{ cx: 125, y: 677, w: 85 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
