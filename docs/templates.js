@@ -929,10 +929,10 @@
         { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 325, s: 10.5, f: 'r', white: [258, 314, 312, 329] },
         { k: 'l_date2', auto: 'date', signed: true, p: 15, x0: 258, x1: 312, y: 118, s: 10.5, f: 'r', white: [258, 107, 312, 122] },
         { k: 'l_date3', auto: 'date', signed: true, p: 19, x0: 223, x1: 273, y: 499.5, s: 10, f: 'r', white: [223, 489, 273, 503] },
-        { k: 'l_date4', auto: 'date', signed: true, p: 23, x0: 258, x1: 312, y: 505, s: 10.5, f: 'r', white: [258, 494, 312, 509] },
+        { k: 'l_date4', auto: 'date', signed: true, p: 23, x0: 258, x1: 312, y: 491.5, s: 10.5, f: 'r', white: [258, 480.5, 312, 495.5] },
       ],
-      sigs: [{ p: 7, cx: 162, y: 250, w: 100, h: 38 }, { p: 14, cx: 162, y: 624, w: 100, h: 38 }, { p: 19, cx: 224, y: 445, w: 100, h: 38 }, { p: 23, cx: 162, y: 430, w: 100, h: 38 }],
-      stamps: [{ p: 7, cx: 123, y: 418, w: 68 }, { p: 15, cx: 123, y: 211, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }, { p: 23, cx: 123, y: 598, w: 68 }],
+      sigs: [{ p: 7, cx: 162, y: 250, w: 100, h: 38 }, { p: 14, cx: 162, y: 624, w: 100, h: 38 }, { p: 19, cx: 224, y: 445, w: 100, h: 38 }, { p: 23, cx: 162, y: 417, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 123, y: 418, w: 68 }, { p: 15, cx: 123, y: 211, w: 68 }, { p: 19, cx: 128, y: 578, w: 68 }, { p: 23, cx: 123, y: 585, w: 68 }],
     },
     // ---- 65: single document of a family-court filing set (female client), enc:doc, Letter.
     65: {
