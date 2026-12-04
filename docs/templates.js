@@ -1033,6 +1033,58 @@
       sigs: [],
       stamps: [{ cx: 125, y: 677, w: 85 }],
     },
+    // ---- 72: ורוניקה פטרסקו, תביעה רכושית, בנוסח המתוקן, ובסופו דף אישור קריאה והבנה בעברית וברומנית (enc:doc).
+    72: {
+      key: 'vpRech', file: 'enc:doc', encFile: true, title: 'תביעה רכושית',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זה כתב התביעה הרכושית (איזון משאבים, פירוק שיתוף בדירה ודמי שימוש), שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea privind bunurile (echilibrarea bunurilor, partajul apartamentului și plata pentru folosință), care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 325, s: 10.5, f: 'r', white: [258, 314, 312, 329] },
+        { k: 'l_dconf', auto: 'date', signed: true, p: 8, x0: 117, x1: 171, y: 444.5, s: 10.5, f: 'r', white: [117, 433.5, 171, 448.5] },
+      ],
+      sigs: [{ p: 7, cx: 162, y: 250, w: 100, h: 38 }, { p: 8, cx: 162, y: 377.5, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 123, y: 418, w: 68 }],
+    },
+    // ---- 73: ורוניקה פטרסקו, תביעת מזונות לקטין, בנוסח המתוקן, ובסופו דף אישור קריאה והבנה בעברית וברומנית (enc:doc).
+    73: {
+      key: 'vpMezo', file: 'enc:doc', encFile: true, title: 'תביעת מזונות לקטין',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זה כתב התביעה למזונות הקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 7, x0: 258, x1: 312, y: 118, s: 10.5, f: 'r', white: [258, 107, 312, 122] },
+        { k: 'l_dconf', auto: 'date', signed: true, p: 8, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
+      ],
+      sigs: [{ p: 6, cx: 162, y: 624, w: 100, h: 38 }, { p: 8, cx: 162, y: 341.5, w: 100, h: 38 }],
+      stamps: [{ p: 7, cx: 123, y: 211, w: 68 }],
+    },
+    // ---- 74: ורוניקה פטרסקו, הרצאת פרטים (טופס 4), בנוסח המתוקן, ובסופו דף אישור קריאה והבנה בעברית וברומנית (enc:doc).
+    74: {
+      key: 'vpTofes4', file: 'enc:doc', encFile: true, title: 'הרצאת פרטים (טופס 4)',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זה טופס 4, הרצאת הפרטים בתביעת המזונות, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este formularul 4, declarația de detalii din cererea de pensie de întreținere, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 3, x0: 223, x1: 273, y: 499.5, s: 10, f: 'r', white: [223, 489, 273, 503] },
+        { k: 'l_dconf', auto: 'date', signed: true, p: 4, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
+      ],
+      sigs: [{ p: 3, cx: 224, y: 445, w: 100, h: 38 }, { p: 4, cx: 162, y: 341.5, w: 100, h: 38 }],
+      stamps: [{ p: 3, cx: 128, y: 578, w: 68 }],
+    },
+    // ---- 75: ורוניקה פטרסקו, בקשה למזונות זמניים, בנוסח המתוקן, ובסופו דף אישור קריאה והבנה בעברית וברומנית (enc:doc).
+    75: {
+      key: 'vpZmani', file: 'enc:doc', encFile: true, title: 'בקשה למזונות זמניים',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זה הבקשה למזונות זמניים לקטין, שיוגש לבית המשפט לענייני משפחה. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este cererea de pensie de întreținere provizorie pentru copil, care va fi depus la instanța pentru familie. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 3, x0: 258, x1: 312, y: 491.5, s: 10.5, f: 'r', white: [258, 480.5, 312, 495.5] },
+        { k: 'l_dconf', auto: 'date', signed: true, p: 4, x0: 117, x1: 171, y: 408.5, s: 10.5, f: 'r', white: [117, 397.5, 171, 412.5] },
+      ],
+      sigs: [{ p: 3, cx: 162, y: 417, w: 100, h: 38 }, { p: 4, cx: 162, y: 341.5, w: 100, h: 38 }],
+      stamps: [{ p: 3, cx: 123, y: 585, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
