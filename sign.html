@@ -27,6 +27,11 @@
   #docs li::before{content:counter(d);flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
   #confirm-wrap{margin:14px 0 0!important;padding:12px 14px!important;background:var(--gold-soft)!important;border:1px solid #efdcb3!important;border-radius:12px!important;font-size:14.5px!important;font-weight:700;color:#5a4414;line-height:1.6}
   #confirm-wrap input{accent-color:var(--ok)}
+  #choice-wrap{display:none;margin:14px 0 0;padding:12px 14px;background:#fff;border:2px solid var(--navy);border-radius:12px}
+  #choice-wrap b{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px}
+  #choice-wrap label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5;cursor:pointer}
+  #choice-wrap label.on{background:var(--ok-soft)}
+  #choice-wrap input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
   #ask{display:none;background:var(--card);margin:14px 0 0;border-radius:var(--r);padding:16px 18px;box-shadow:0 0 0 2px #e8cf96,0 6px 18px rgba(185,138,47,.15)}
   #ask h2{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink)}
   #ask p{margin:0 0 8px;font-size:14px;color:var(--muted)}
@@ -71,6 +76,7 @@
   <p id="intro">טוען את המסמכים…</p>
   <ol id="docs"></ol>
   <label id="confirm-wrap" style="display:none;margin:8px 0 0;padding:8px 10px;background:#fff7e6;border:1px solid #e0b252;border-radius:8px;font-size:14px;font-weight:bold;line-height:1.5;cursor:pointer"><input type="checkbox" id="confirm-read" style="width:18px;height:18px;vertical-align:middle;margin-left:6px"><span id="confirm-text"></span></label>
+  <div id="choice-wrap" role="radiogroup" aria-labelledby="choice-label"><b id="choice-label"></b><div id="choice-opts"></div></div>
 </div>
 <section id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2>
   <p>מלאי את הפרטים, לחצי "שמור פרטים" ובדקי שהם הופיעו במסמך. שדות עם * הם חובה.</p>
@@ -168,8 +174,8 @@
 
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/fontkit.umd.min.js"></script>
-<script src="docs/templates.js?v=85"></script>
-<script src="docs/sign-core.js?v=15"></script>
+<script src="docs/templates.js?v=86"></script>
+<script src="docs/sign-core.js?v=16"></script>
 <script>
 const LAWYER_WA = '972522499887';
 // Encrypted receipt box (office_box.py / gas/Code.gs v2, Apps Script URL ending in /exec). Empty = old WhatsApp-only flow.
@@ -254,6 +260,7 @@ const NP = () => TWO ? TWO.parties.length : 2, DONE = () => NP() + 1;
 const pName = i => DOCS[0].values[TWO.parties[i].k];
 const joinHe = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' ו' + a[a.length - 1];
 const allNames = () => joinHe(TWO.parties.map((q, i) => pName(i)));
+let CHOICES = null, CHOICE = null;
 let CONFIRM = null, DOCS = null, SIG = null, IDPHOTO = null, IDSEFACH = null, STAMP = null, NEED_ID = false, NO_SIGN = false, previewURL = null, origHref = location.href;
 const cache = {};
 async function getBytes(p) {
@@ -289,7 +296,7 @@ async function render() {
   toast('מכין את המסמכים…');
   const needStamp = SIG && DOCS.some(d => (SIGN_TEMPLATES[d.code].stamps || []).length);
   const stamp = needStamp ? await loadStamp() : null;
-  const ex = { idPhotos: [IDPHOTO, IDSEFACH].filter(Boolean), stamp };
+  const ex = { idPhotos: [IDPHOTO, IDSEFACH].filter(Boolean), stamp, choice: CHOICE };
   const d2 = TWO && STAGE === DONE() ? DATE2 : today();
   if (TWO) { ex.partySigs = [...PS, SIG]; ex.partyDates = [...PD, SIG ? d2 : null]; ex.complete = STAGE >= NP() && !!SIG; }
   const v = ++RV; RENDERING = true;
@@ -328,6 +335,7 @@ function trimmedPng(canvas) {
 }
 $('btn-sign').onclick = () => {
   if (ASK.length && !askComplete()) { toast(TWO ? 'יש למלא את מספר תעודת הזהות וללחוץ "שמור פרטים" לפני החתימה' : 'יש למלא ולשמור את פרטי הצד השני לפני החתימה', 'err'); $('ask').scrollIntoView({behavior:'smooth'}); return; }
+  if (CHOICES && CHOICE == null) { toast('יש לבחור אפשרות אחת לפני החתימה', 'err'); $('choice-wrap').scrollIntoView({behavior:'smooth'}); return; }
   if (CONFIRM && !$('confirm-read').checked) { toast('יש לקרוא את כל המסמך ולסמן את תיבת האישור לפני החתימה', 'err'); $('confirm-wrap').scrollIntoView({behavior:'smooth'}); return; } const c = $('sig-canvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); STROKES = []; $('sig-modal').style.display = 'flex'; };
 $('sig-clear').onclick = () => { const c = $('sig-canvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); STROKES = []; };
 $('sig-close').onclick = () => { $('sig-modal').style.display = 'none'; };
@@ -661,6 +669,11 @@ $('wv-copy').onclick = () => { try { navigator.clipboard.writeText(origHref); } 
     if (STAGE < NP()) $('btn-send').textContent = '📤 שלח ל' + nextName() + ' לחתימה';
     document.querySelector('header h1').textContent = TWO.title + ' – חתימה ' + (['ראשונה', 'שנייה', 'שלישית', 'רביעית', 'חמישית'][STAGE - 1] || STAGE); }
   buildAsk();
+  CHOICES = TWO ? null : (DOCS.map(d => SIGN_TEMPLATES[d.code].choices).find(Boolean) || null);
+  if (CHOICES) { $('choice-label').textContent = CHOICES.label; $('choice-wrap').style.display = 'block';
+    CHOICES.opts.forEach((o, i) => { const lb = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span');
+      r.type = 'radio'; r.name = 'choice'; r.value = String(i); sp.textContent = o.text; lb.appendChild(r); lb.appendChild(sp); $('choice-opts').appendChild(lb);
+      r.onchange = () => { CHOICE = i; document.querySelectorAll('#choice-opts label').forEach((l, k) => l.classList.toggle('on', k === i)); render().catch(() => {}); }; }); }
   CONFIRM = TWO ? PARTY.confirm : (DOCS.map(d => SIGN_TEMPLATES[d.code].confirm).find(Boolean) || null);
   const INTRO = TWO ? PARTY.intro.replace(/\{other\}/g, otherName()).replace(/\{next\}/g, nextName()).replace(/\{prev\}/g, prevName()) : (DOCS.map(d => SIGN_TEMPLATES[d.code].intro).find(Boolean) || null);
   if (CONFIRM) { $('confirm-text').textContent = CONFIRM; $('confirm-wrap').style.display = 'block';

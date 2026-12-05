@@ -126,6 +126,11 @@
         page.drawLine({ start: { x: c.x, y: H - c.y - 4 }, end: { x: c.x + 3, y: H - c.y - 7.5 }, thickness: 1.4, color: blue });
         page.drawLine({ start: { x: c.x + 3, y: H - c.y - 7.5 }, end: { x: c.x + 8, y: H - c.y }, thickness: 1.4, color: blue });
       }
+      if (t.choices && extra.choice != null && t.choices.opts[extra.choice]) { // client-picked option: tick in its box
+        const c = t.choices.opts[extra.choice], cp = pages[c.p || 0];
+        cp.drawLine({ start: { x: c.x, y: H - c.y - 4 }, end: { x: c.x + 3, y: H - c.y - 7.5 }, thickness: 1.4, color: blue });
+        cp.drawLine({ start: { x: c.x + 3, y: H - c.y - 7.5 }, end: { x: c.x + 8, y: H - c.y }, thickness: 1.4, color: blue });
+      }
       if ((sigImg || (t.parties && extra.complete)) && t.stamps && t.stamps.length && extra.stamp) { // no stamp (old link without key): leave it for the lawyer
         const st = await out.embedPng(new Uint8Array(extra.stamp));
         for (const s of t.stamps) {

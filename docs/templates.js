@@ -1266,6 +1266,37 @@
       sigs: [{ cx: 162, y: 647, w: 90, h: 32 }],
       stamps: [],
     },
+    // ---- 90: private-client fee agreement (A4, 4 pages, Eran's docx via LibreOffice, 05.12.2026). Signing date replaces the
+    // underscores on the "נערך ונחתם ביום" line (p0); full signature on the client's line (right column, p3); initials in every footer.
+    90: {
+      key: 'feeA4', file: 'enc:doc', encFile: true, title: 'הסכם שכר טרחה',
+      confirm: 'קראתי את כל ההסכם, על כל עמודיו, ואני מסכימה לתנאיו.',
+      intro: 'זה הסכם שכר הטרחה. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בסוף ההסכם ובתחתית כל עמוד, ותאריך החתימה ייכנס אוטומטית.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'date', auto: 'date', signed: true, x0: 197, x1: 314, y: 140.5, s: 12, f: 'r', white: [195, 130, 316, 144] },
+      ],
+      sigs: [{ p: 3, cx: 410.4, y: 321, w: 110, h: 32 },
+        { p: 0, cx: 265.5, y: 813, w: 60, h: 18 }, { p: 1, cx: 265.5, y: 813, w: 60, h: 18 },
+        { p: 2, cx: 265.5, y: 813, w: 60, h: 18 }, { p: 3, cx: 265.5, y: 813, w: 60, h: 18 }],
+    },
+    // ---- 91: annex A to the fee agreement, AI-tools informed consent (A4, 1 page, 05.12.2026). The client must pick one of
+    // three options (choices): a tick is drawn in the chosen box. Date on the "תאריך" line, signature on the client's line.
+    91: {
+      key: 'aiAnnexA4', file: 'enc:doc', encFile: true, title: "נספח א' להסכם שכר הטרחה - הסכמה לשימוש בכלי בינה מלאכותית",
+      confirm: 'קראתי את הנספח במלואו, קיבלתי הסבר עליו, ואני חותמת מרצוני החופשי.',
+      intro: 'זה נספח א\' להסכם שכר הטרחה: ההסכמה שלך לשימוש בכלי בינה מלאכותית. קראי אותו, בחרי למטה אפשרות אחת (ההחלטה שלך, והיא לא משפיעה על הייצוג או על שכר הטרחה), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין".',
+      choices: { label: 'בחרי אפשרות אחת:', opts: [
+        { text: 'מסכימה, לרבות הזנת מסמכים ומידע מזהה שלי ושל ילדיי', x: 514, y: 443.5 },
+        { text: 'מסכימה חלקית, רק לאחר הסרת שמות, מספרי זהות, כתובות ופרטים מזהים אחרים', x: 514, y: 463.6 },
+        { text: 'אינני מסכימה להזנת מידע מזהה או חסוי שלי או של ילדיי', x: 514, y: 483.8 },
+      ] },
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'date', auto: 'date', signed: true, x0: 245, x1: 314, y: 580.5, s: 12, f: 'r', white: [243, 570, 316, 584] },
+      ],
+      sigs: [{ cx: 410.4, y: 613, w: 110, h: 34 }, { cx: 265.5, y: 813, w: 60, h: 18 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
