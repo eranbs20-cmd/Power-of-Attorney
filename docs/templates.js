@@ -1158,6 +1158,29 @@
       sigs: [{ p: 7, cx: 162, y: 236.5, w: 100, h: 38 }],
       stamps: [{ p: 7, cx: 162, y: 378, w: 68 }],
     },
+    // ---- 82: ורוניקה פטרסקו, טופס 3 (הרצאת פרטים בתיק עיקרי), A4, 3 עמודים. חתימת הלקוחה בלבד, מעל הקו בעמוד 3.
+    82: {
+      key: 'vaForm3', file: 'enc:doc', encFile: true, title: 'הרצאת פרטים בתיק עיקרי (טופס 3)',
+      confirm: "קראתי את הטופס כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שהפרטים בו נכונים. / Am citit integral formularul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că datele din el sunt corecte.",
+      intro: "זהו טופס 3, הרצאת הפרטים שמצורפת לתביעה הרכושית, לפי התשובות ששלחת. קראי את כל העמודים, סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Acesta este formularul 3, declarația de detalii care se atașează la cererea privind bunurile, completat conform răspunsurilor trimise de dumneavoastră. Citiți toate paginile, bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+      ],
+      sigs: [{ p: 2, cx: 488, y: 121.6, w: 100, h: 38 }],
+      stamps: [],
+    },
+    // ---- 83: ורוניקה פטרסקו, אישור קריאה והבנה פנימי לחמשת המסמכים (נוסח 4.12.2026), A4, עמוד אחד.
+    83: {
+      key: 'vaConf5', file: 'enc:doc', encFile: true, title: 'אישור קריאה והבנה (מסמך פנימי)',
+      confirm: "קראתי במלואם את חמשת המסמכים והבנתי את תוכנם, אף שהם כתובים בעברית. / Am citit integral cele cinci documente și am înțeles conținutul lor, deși sunt redactate în limba ebraică.",
+      intro: "זהו אישור פנימי בין המשרד לבינך, והוא לא מוגש לבית המשפט: את מאשרת שקראת את חמשת המסמכים והבנת אותם. / Aceasta este o confirmare internă între birou și dumneavoastră, care nu se depune la instanță: confirmați că ați citit și ați înțeles cele cinci documente.",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 0, x0: 109, x1: 162, y: 597.5, s: 10.5, f: 'r', white: [109, 586.3, 162, 601.3] },
+      ],
+      sigs: [{ p: 0, cx: 153.6, y: 530.5, w: 100, h: 38 }],
+      stamps: [],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
