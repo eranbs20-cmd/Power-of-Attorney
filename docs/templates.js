@@ -1210,6 +1210,21 @@
       sigs: [{ cx: 470, y: 677, w: 120, h: 45 }],
       stamps: [{ cx: 125, y: 677, w: 85 }],
     },
+    // ---- 86: flight-compensation affidavit (FC-1122 layout), A4, single declarant (female) on p2 (index 1):
+    // signature over the line at y 591, auto date on her "תאריך" line, lawyer stamp + auto date in the attestation box.
+    86: {
+      key: 'flAffR', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה',
+      confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשרת שתוכנו נכון.',
+      intro: 'זה התצהיר המתוקן לתביעה נגד אל על, עם הנספחים. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה והתאריך ייכנסו במקום של המצהירה.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'd_date', auto: 'date', signed: true, p: 1, x0: 436, x1: 516, y: 577.5, s: 11, f: 'r', white: [435, 567, 517, 581] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 1, x0: 119.5, x1: 199.5, y: 664.5, s: 11, f: 'r', white: [118.5, 654, 200.5, 668] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 1, x0: 421, x1: 501, y: 768, s: 11, f: 'r', white: [420, 757.5, 502, 771.5] },
+      ],
+      sigs: [{ p: 1, cx: 125.8, y: 589, w: 100, h: 30 }],
+      stamps: [{ p: 1, cx: 140.8, y: 771, w: 62 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
