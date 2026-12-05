@@ -1181,6 +1181,20 @@
       sigs: [{ p: 0, cx: 153.6, y: 530.5, w: 100, h: 38 }],
       stamps: [],
     },
+    // ---- 84: Tchiya, family court 05.12.2026 re-sign after full disclosure of support: support affidavit p0-2 (client sig p1, attorney date and stamp p2), form 4 p3-8 (declaration p7, attorney p8). Letter.
+    84: {
+      key: 'famTch4', file: 'enc:doc', encFile: true, title: 'תצהיר למזונות והרצאת פרטים (טופס 4), נוסח מעודכן',
+      confirm: 'קראתי את התצהיר ואת הרצאת הפרטים במלואם, על כל עמודיהם, ואני מאשרת שתוכנם נכון.',
+      intro: 'אלה התצהיר שלך לתביעת המזונות והרצאת הפרטים (טופס 4), אחרי שהוספנו את כל התמיכות וההכנסות שפירטת לי, ואת החובות. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בשני המקומות הנדרשים.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_date2', auto: 'date', signed: true, p: 1, x0: 443, x1: 503, y: 591.5, s: 10.5, f: 'r', white: [440, 579.4, 506, 595] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 2, x0: 189, x1: 249, y: 114.5, s: 10.5, f: 'r', white: [186, 102.4, 252, 118] },
+        { k: 'l_date3', auto: 'date', signed: true, p: 8, x0: 212, x1: 268, y: 86, s: 10.5, f: 'r', white: [209, 75, 271, 89.5] },
+      ],
+      sigs: [{ p: 1, cx: 162, y: 551.5, w: 100, h: 38 }, { p: 7, cx: 224, y: 324.25, w: 100, h: 36 }],
+      stamps: [{ p: 2, cx: 258, y: 192, w: 62 }, { p: 8, cx: 130, y: 154, w: 58 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
