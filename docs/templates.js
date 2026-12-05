@@ -1195,6 +1195,21 @@
       sigs: [{ p: 1, cx: 162, y: 619, w: 100, h: 38 }, { p: 7, cx: 224, y: 335.3, w: 100, h: 36 }],
       stamps: [{ p: 2, cx: 258, y: 192, w: 62 }, { p: 8, cx: 130, y: 154, w: 58 }],
     },
+    // ---- 85: joint POA (71) second signature only: the PDF already signed by the wife (enc:doc); the husband signs
+    // under his name, with the digital-signing date under the line, the date on the "ולראיה" line and the lawyer stamp.
+    85: {
+      key: 'poaJoint2', file: 'enc:doc', encFile: true, title: 'ייפוי כוח',
+      confirm: 'קראתי את ייפוי הכוח במלואו, ואני מאשר את תוכנו. / Я прочитал доверенность полностью и подтверждаю её содержание.',
+      intro: 'יאנה כבר חתמה על ייפוי הכוח. קרא אותו, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". / Яна уже подписала доверенность. Прочитайте её, отметьте галочку подтверждения, нажмите «חתימה» (подпись), а затем «שלח לעורך הדין» (отправить адвокату).',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'date', auto: 'date', signed: true, x0: 343, x1: 395, y: 617, s: 11 },
+        { k: 'd_lbl', fixed: 'נחתם דיגיטלית ביום', signed: true, x1: 531.5, y: 708, s: 9, al: 'r', f: 'r' },
+        { k: 'd_date', auto: 'date', signed: true, x0: 408.5, y: 708, s: 9, al: 'l', f: 'r' },
+      ],
+      sigs: [{ cx: 470, y: 677, w: 120, h: 45 }],
+      stamps: [{ cx: 125, y: 677, w: 85 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
