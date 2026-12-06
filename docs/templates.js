@@ -1297,6 +1297,19 @@
       ],
       sigs: [{ cx: 410.4, y: 613, w: 110, h: 34 }, { cx: 265.5, y: 813, w: 60, h: 18 }],
     },
+    // ---- 92: family-court request + supporting affidavit (Letter, 5 pages, docx via LibreOffice, 06.12.2026). Client (male)
+    // signs on his affidavit line (p4); signing date on the attestation line (p4); lawyer stamp on the request (p3) and attestation (p4).
+    92: {
+      key: 'reqAffM5', file: 'enc:doc', encFile: true, title: 'בקשה לבית המשפט ותצהיר',
+      confirm: 'קראתי את הבקשה ואת התצהיר במלואם, על כל עמודיהם, ואני מאשר שתוכנם נכון.',
+      intro: 'זו הבקשה לבית המשפט בעניין הקשר עם בתך, והתצהיר שלך שתומך בה. קרא את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס במקום של המצהיר בתצהיר.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date', auto: 'date', signed: true, p: 4, x0: 364, x1: 449, y: 446.5, s: 12, f: 'r', white: [362, 435, 451, 449.5] },
+      ],
+      sigs: [{ p: 4, cx: 162, y: 374, w: 100, h: 36 }],
+      stamps: [{ p: 3, cx: 162, y: 195, w: 62 }, { p: 4, cx: 162, y: 518, w: 62 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
