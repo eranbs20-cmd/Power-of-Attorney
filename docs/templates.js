@@ -1310,6 +1310,21 @@
       sigs: [{ p: 4, cx: 162, y: 374, w: 100, h: 36 }],
       stamps: [{ p: 3, cx: 162, y: 195, w: 62 }, { p: 4, cx: 162, y: 518, w: 62 }],
     },
+    // ---- 93: Tchiya short affidavits (custody + support), one page each, enc:doc A4.
+    93: {
+      key: 'famTchShort', file: 'enc:doc', encFile: true, title: 'תצהירים מקוצרים לבית המשפט',
+      confirm: 'קראתי את שני התצהירים במלואם, ואני מאשרת שתוכנם נכון.',
+      intro: 'אלה שני התצהירים המקוצרים, עמוד אחד כל אחד: תצהיר לתביעת האפוטרופסות והקשר, ותצהיר לתביעת המזונות. הם מחליפים את התצהירים הארוכים. קראי את שני העמודים, סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין".',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_date1', auto: 'date', signed: true, p: 0, x0: 437, x1: 493, y: 625, s: 10.5, f: 'r', white: [433, 613, 497, 628.5] },
+        { k: 'l_date1', auto: 'date', signed: true, p: 0, x0: 183, x1: 239, y: 652, s: 10.5, f: 'r', white: [179, 640, 243, 655.5] },
+        { k: 'c_date2', auto: 'date', signed: true, p: 1, x0: 437, x1: 493, y: 544, s: 10.5, f: 'r', white: [433, 532, 497, 547.5] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 1, x0: 183, x1: 239, y: 571, s: 10.5, f: 'r', white: [179, 559, 243, 574.5] },
+      ],
+      sigs: [{ p: 0, cx: 154, y: 598, w: 100, h: 36 }, { p: 1, cx: 154, y: 517, w: 100, h: 36 }],
+      stamps: [{ p: 0, cx: 154, y: 719, w: 62 }, { p: 1, cx: 154, y: 638, w: 62 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
