@@ -1325,6 +1325,22 @@
       sigs: [{ p: 0, cx: 154, y: 598, w: 100, h: 36 }, { p: 1, cx: 154, y: 517, w: 100, h: 36 }],
       stamps: [{ p: 0, cx: 154, y: 719, w: 62 }, { p: 1, cx: 154, y: 638, w: 62 }],
     },
+    // ---- 94: updated affidavits 59622/61140 + internal confirmation (7.12.2026, A4, signed in person before Eran):
+    //      p0 notice 59622, p1 affidavit 59622, p2 notice 61140, p3 affidavit 61140, p4 confirmation.
+    94: {
+      key: 'updAffConfM', file: 'enc:doc', encFile: true, title: 'תצהירים מעודכנים ואישור קריאת המסמכים',
+      confirm: 'קראתי את שני התצהירים ואת האישור במלואם, ואני מאשר שתוכנם נכון.',
+      intro: 'אלה שני התצהירים המעודכנים לבית המשפט ואישור על קריאת המסמכים שהוגשו. קרא את כל העמודים, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". התאריך ייכנס אוטומטית.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 1, x0: 362, x1: 432, y: 506, s: 11.5, f: 'r', white: [359, 495, 436, 509.5] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 3, x0: 362, x1: 432, y: 416, s: 11.5, f: 'r', white: [359, 405, 436, 419.5] },
+        { k: 'r_date', auto: 'date', signed: true, p: 4, x0: 407, x1: 477, y: 284.5, s: 11.5, f: 'r', white: [404, 273, 480, 288] },
+        { k: 'm_date', auto: 'date', signed: true, p: 4, x0: 277, x1: 345, y: 590, s: 11.5, f: 'r', white: [269, 579, 348, 593.2] },
+      ],
+      sigs: [{ p: 1, cx: 154, y: 447, w: 100, h: 36 }, { p: 3, cx: 154, y: 357, w: 100, h: 36 }, { p: 4, cx: 154, y: 561, w: 100, h: 36 }],
+      stamps: [{ p: 0, cx: 154, y: 410, w: 70 }, { p: 1, cx: 154, y: 578, w: 70 }, { p: 2, cx: 154, y: 392, w: 70 }, { p: 3, cx: 154, y: 488, w: 70 }, { p: 4, cx: 154, y: 614, w: 70 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
