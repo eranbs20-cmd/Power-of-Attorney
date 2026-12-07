@@ -1357,6 +1357,22 @@
       sigs: [{ p: 1, cx: 154, y: 447, w: 100, h: 36 }, { p: 3, cx: 154, y: 357, w: 100, h: 36 }, { p: 4, cx: 154, y: 602.5, w: 100, h: 36 }],
       stamps: [{ p: 0, cx: 154, y: 410, w: 70 }, { p: 1, cx: 154, y: 578, w: 70 }, { p: 2, cx: 154, y: 392, w: 70 }, { p: 3, cx: 154, y: 488, w: 70 }, { p: 4, cx: 154, y: 655.5, w: 70 }],
     },
+    // ---- 96: as 95, confirmation with centred title and references block (p4 shifted 49.2pt); updated affidavits 59622/61140 + internal confirmation (7.12.2026, A4, signed in person before Eran):
+    //      p0 notice 59622, p1 affidavit 59622, p2 notice 61140, p3 affidavit 61140, p4 confirmation.
+    96: {
+      key: 'updAffConfM3', file: 'enc:doc', encFile: true, title: 'תצהירים מעודכנים ואישור קריאת המסמכים',
+      confirm: 'קראתי את שני התצהירים ואת האישור במלואם, ואני מאשר שתוכנם נכון.',
+      intro: 'אלה שני התצהירים המעודכנים לבית המשפט ואישור על קריאת המסמכים שהוגשו. קרא את כל העמודים, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". התאריך ייכנס אוטומטית.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 1, x0: 362, x1: 432, y: 506, s: 11.5, f: 'r', white: [359, 495, 436, 509.5] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 3, x0: 362, x1: 432, y: 416, s: 11.5, f: 'r', white: [359, 405, 436, 419.5] },
+        { k: 'r_date', auto: 'date', signed: true, p: 4, x0: 407, x1: 477, y: 375.2, s: 11.5, f: 'r', white: [404, 363.7, 480, 378.7] },
+        { k: 'm_date', auto: 'date', signed: true, p: 4, x0: 277, x1: 345, y: 680.7, s: 11.5, f: 'r', white: [269, 669.7, 348, 683.9] },
+      ],
+      sigs: [{ p: 1, cx: 154, y: 447, w: 100, h: 36 }, { p: 3, cx: 154, y: 357, w: 100, h: 36 }, { p: 4, cx: 154, y: 651.7, w: 100, h: 36 }],
+      stamps: [{ p: 0, cx: 154, y: 410, w: 70 }, { p: 1, cx: 154, y: 578, w: 70 }, { p: 2, cx: 154, y: 392, w: 70 }, { p: 3, cx: 154, y: 488, w: 70 }, { p: 4, cx: 154, y: 704.7, w: 70 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
