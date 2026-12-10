@@ -1405,6 +1405,21 @@
       sigs: [{ p: 1, cx: 154, y: 447, w: 100, h: 36 }, { p: 3, cx: 154, y: 357, w: 100, h: 36 }, { p: 4, cx: 154, y: 643.9, w: 100, h: 36 }],
       stamps: [{ p: 0, cx: 154, y: 410, w: 70 }, { p: 1, cx: 154, y: 578, w: 70 }, { p: 2, cx: 154, y: 392, w: 70 }, { p: 3, cx: 154, y: 488, w: 70 }, { p: 4, cx: 154, y: 710, w: 62 }],
     },
+    // ---- 99: notice + affidavit of a male Russian-speaking declarant (Zeitchkin, 11.12.2026, Letter, 2 pages, enc:doc):
+    //      p0 notice (lawyer block, stamp only), p1 affidavit + lawyer confirmation. Intro/confirm in Russian.
+    99: {
+      key: 'noticeAffRu', file: 'enc:doc', encFile: true, title: 'הודעה ותצהיר',
+      confirm: 'Я прочитал весь документ и его перевод на русский язык, и подтверждаю, что содержание заявления верно.',
+      intro: 'Это уведомление в суд и ваше письменное заявление под присягой (תצהיר). Прочитайте все страницы, поставьте галочку подтверждения, нажмите «חתימה» (подпись), распишитесь пальцем, затем нажмите «שלח לעורך הדין» (отправить адвокату). Дата добавится автоматически.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date', auto: 'date', signed: true, p: 1, x0: 372, x1: 444, y: 369, s: 11.5, f: 'r', white: [370, 357, 446, 373] },
+        { k: 'c_label', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 1, x1: 540, y: 700, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date', auto: 'date', signed: true, p: 1, x1: 413, y: 700, s: 10.5, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 1, cx: 162, y: 285, w: 100, h: 36 }],
+      stamps: [{ p: 0, cx: 162, y: 600, w: 70 }, { p: 1, cx: 162, y: 500, w: 70 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
