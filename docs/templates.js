@@ -1418,7 +1418,7 @@
         { k: 'c_date', auto: 'date', signed: true, p: 1, x1: 413, y: 700, s: 10.5, al: 'r', f: 'r' },
       ],
       sigs: [{ p: 1, cx: 162, y: 285, w: 100, h: 36 }],
-      stamps: [{ p: 0, cx: 162, y: 600, w: 70 }, { p: 1, cx: 162, y: 500, w: 70 }],
+      stamps: [{ p: 0, cx: 162, y: 556, w: 70 }, { p: 1, cx: 162, y: 457, w: 70 }],
     },
   };
   root.SIGN_TEMPLATES = T;
