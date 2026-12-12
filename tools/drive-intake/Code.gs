@@ -1,7 +1,7 @@
 /**
  * Client document intake, backed by the lawyer's own Google Drive + this Google Sheet.
  *
- * The client page (tvia.html#c=<token>) uploads each document the moment it is picked, so nothing is
+ * The client page (tvia.html#c=<token>, or the page chosen for the case, see PAGES) uploads each document the moment it is picked, so nothing is
  * lost if the client closes the page, changes phone, or comes back a week later. Every file lands in
  * the client's Drive folder; this sheet is the dashboard (one row per client) with a one-click
  * WhatsApp reminder listing what is still missing.
@@ -19,7 +19,11 @@ const SHEET = 'לקוחות';
 const COLS = ['טוקן', 'שם', 'טלפון', 'תיק', 'סטטוס', 'הועלו קבצים', 'טופלו', 'מתוך', 'חסרים', 'פעילות אחרונה',
               'נשלח (חתום)', 'תיקייה', 'קישור ללקוח', 'תזכורת בוואטסאפ', 'נוצר'];
 const C = Object.fromEntries(COLS.map((n, i) => [n, i + 1]));
-const PAGE = 'https://eranbs20-cmd.github.io/Power-of-Attorney/tvia.html#c=';
+const SITE = 'https://eranbs20-cmd.github.io/Power-of-Attorney/';
+// The client page a case uses. Each case stores its own page, so its link and every reminder open the right list.
+const PAGES = { '1': ['tvia.html', 'תביעה לגבי דירה, רכוש ומזונות'], '2': ['hagdala.html', 'תביעה להגדלת מזונות'] };
+function page_(st) { const p = st && st.page; return Object.values(PAGES).some(x => x[0] === p) ? p : 'tvia.html'; }
+function link_(st, t) { return SITE + page_(st) + '#c=' + t; }
 const MAX_BYTES = 15 * 1024 * 1024;
 
 // ---------------------------------------------------------------- sheet menu (the lawyer's side)
@@ -54,7 +58,9 @@ function newClient() {
   if (n.getSelectedButton() !== ui.Button.OK || !n.getResponseText().trim()) return;
   const ph = ui.prompt('לקוח חדש', 'טלפון (05X-XXXXXXX):', ui.ButtonSet.OK_CANCEL);
   if (ph.getSelectedButton() !== ui.Button.OK) return;
-  const r = createCase_(n.getResponseText().trim(), ph.getResponseText().trim(), '');
+  const pg = ui.prompt('לקוח חדש', 'איזה דף לשלוח?\n' + Object.entries(PAGES).map(([k, v]) => k + ' = ' + v[1]).join('\n'), ui.ButtonSet.OK_CANCEL);
+  if (pg.getSelectedButton() !== ui.Button.OK) return;
+  const r = createCase_(n.getResponseText().trim(), ph.getResponseText().trim(), '', (PAGES[pg.getResponseText().trim()] || PAGES['1'])[0]);
   const html = HtmlService.createHtmlOutput(
     '<div dir="rtl" style="font-family:Arial;font-size:14px;line-height:1.7">' +
     '<p>נפתחה תיקייה ונוצר קישור אישי ל<b>' + esc_(r.name) + '</b>.</p>' +
@@ -64,17 +70,17 @@ function newClient() {
 }
 
 /** Also callable from the web app with the admin key, so Claude can open a case without the menu. */
-function createCase_(name, phone, caseNo) {
+function createCase_(name, phone, caseNo, page) {
   const token = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid() + Date.now()))
     .replace(/=+$/, '').slice(0, 24);
   const root = DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty('ROOT'));
   const folder = root.createFolder(name + ' – מסמכים מהלקוח');
-  const st = { name, phone, items: {}, labels: {}, total: 0, answers: {}, note: '', submitted: '' };
+  const st = { name, phone, page: page_({ page }), items: {}, labels: {}, total: 0, answers: {}, note: '', submitted: '' };
   folder.createFile('_state.json', JSON.stringify(st), 'application/json');
   const sh = sheet_();
-  const row = [token, name, phone, caseNo || '', 'ממתין ללקוח', 0, 0, 0, '', new Date(), '', folder.getUrl(), PAGE + token, '', new Date()];
+  const link = link_(st, token);
+  const row = [token, name, phone, caseNo || '', 'ממתין ללקוח', 0, 0, 0, '', new Date(), '', folder.getUrl(), link, '', new Date()];
   sh.appendRow(row);
-  const link = PAGE + token;
   return { token, name, link, folder: folder.getUrl(), wa: wa_(phone, firstName_(name), link, []) };
 }
 
@@ -179,7 +185,8 @@ function updateRow_(t, st) {
   const status = st.submitted ? 'נשלח חתום' : files || done ? 'בתהליך' : 'ממתין ללקוח';
   sh.getRange(r, C['סטטוס'], 1, 6).setValues([[status, files, done, keys.length, missing.join(' · '), new Date()]]);
   sh.getRange(r, C['נשלח (חתום)']).setValue(st.submitted ? new Date(st.submitted) : '');
-  sh.getRange(r, C['תזכורת בוואטסאפ']).setValue(wa_(st.phone, firstName_(st.name), PAGE + t, missing));
+  sh.getRange(r, C['קישור ללקוח']).setValue(link_(st, t));
+  sh.getRange(r, C['תזכורת בוואטסאפ']).setValue(wa_(st.phone, firstName_(st.name), link_(st, t), missing));
 }
 function wa_(phone, first, link, missing) {
   let d = String(phone || '').replace(/\D/g, ''); if (d.startsWith('972')) d = d.slice(3); d = '972' + d.replace(/^0/, '');
