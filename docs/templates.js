@@ -1431,6 +1431,20 @@
       ],
       sigs: [{ p: 0, cx: 154, y: 662, w: 100, h: 36 }],
     },
+    // ---- 101: additional request for decision + supporting affidavit (Khaznov, 12.12.2026, Letter, 2 pages, enc:doc), signed in person before Eran:
+    //      p0 request (lawyer block: stamp + auto date), p1 affidavit + lawyer confirmation ("personally known").
+    101: {
+      key: 'reqAffM', file: 'enc:doc', encFile: true, title: 'בקשה נוספת למתן החלטה ותצהיר',
+      confirm: 'קראתי את הבקשה ואת התצהיר במלואם, ואני מאשר שתוכן התצהיר נכון.',
+      intro: 'זו הבקשה הנוספת למתן החלטה בעניין הקשר עם ניקול, והתצהיר שלך שתומך בה. קרא את שני העמודים, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". התאריך ייכנס אוטומטית.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'q_date', auto: 'date', signed: true, p: 0, al: 'r', x1: 509, y: 690, s: 11.5, f: 'r', white: [426, 679, 515, 694] },
+        { k: 'l_date', auto: 'date', signed: true, p: 1, al: 'r', x1: 446, y: 446, s: 11.5, f: 'r', white: [363, 435, 452, 450] },
+      ],
+      sigs: [{ p: 1, cx: 162, y: 374, w: 100, h: 36 }],
+      stamps: [{ p: 0, cx: 162, y: 655, w: 70 }, { p: 1, cx: 162, y: 519, w: 70 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
