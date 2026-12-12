@@ -1471,6 +1471,18 @@
       sigs: [],
       stamps: [{ p: 1, cx: 84, y: 753, w: 66 }],
     },
+    // ---- 103: property claim (balancing) + status-quo application, Mordov, 13.12.2026, Letter, 17 pages, enc:doc.
+    // Client signs 3 lines: claim affidavit p10, application affidavit p15, self-undertaking p16. Date 15.12.2026 is
+    // printed in the documents; Eran's attestation lines stay unsigned (he attests himself).
+    103: {
+      key: 'claimAppM', file: 'enc:doc', encFile: true, title: 'כתב תביעה לאיזון משאבים ובקשה לצו לשמירת המצב הקיים',
+      confirm: 'קראתי את כתב התביעה ואת הבקשה במלואם, על כל עמודיהם, ואני מאשר שתוכן התצהירים נכון.',
+      intro: 'אלה כתב התביעה לאיזון משאבים והבקשה לצו לשמירת המצב הקיים, עם התצהירים שלך וההתחייבות. חשוב מאוד: קרא את כל 17 העמודים לאט ובעיון, מילה במילה (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם משהו לא נכון או לא ברור, אל תחתום ותתקשר לעורך הדין. אם הכול נכון, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בשלושה מקומות.',
+      fields: [
+        { k: 'name', hidden: true },
+      ],
+      sigs: [{ p: 10, cx: 162, y: 265, w: 100, h: 36 }, { p: 15, cx: 162, y: 249, w: 100, h: 36 }, { p: 16, cx: 162, y: 257, w: 100, h: 36 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
