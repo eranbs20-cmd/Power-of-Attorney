@@ -1445,6 +1445,32 @@
       sigs: [{ p: 1, cx: 162, y: 374, w: 100, h: 36 }],
       stamps: [{ p: 0, cx: 162, y: 655, w: 70 }, { p: 1, cx: 162, y: 519, w: 70 }],
     },
+    // ---- 102: flight-compensation affidavit (FC-1094 layout), A4, two signers on ONE copy (two-step):
+    // main declarant (female) on p2 line y 465.75 -> accompanying passenger (male) on line y 545.6 -> lawyer.
+    // Dates (declarant line, attestation text, attestation box) replaced with the completion date; stamp on the lawyer line.
+    102: {
+      key: 'flAff2b', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה', twoStep: true,
+      noun: 'התצהיר', nounTo: 'לתצהיר',
+      hint2: 'קרא את התצהיר, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין".',
+      parties: [
+        { k: 'name', g: 'f',
+          intro: 'זה התצהיר לתביעה נגד אל על, עם הנספחים. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור ולחצי "חתימה". אחר כך לחצי "שלח ל{other} לחתימה" ובחרי את {other} בוואטסאפ. אחרי שגם הוא יחתום, התצהיר החתום יישלח לעורך הדין.',
+          confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשרת שתוכנו נכון.',
+          sigs: [{ p: 1, cx: 123.6, y: 464.5, w: 100, h: 30 }] },
+        { k: 'name2', g: 'm',
+          intro: '{other} כבר חתמה על התצהיר. קרא את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה שלך תיכנס במקום של הנוסע הנלווה.',
+          confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשר שתוכנו נכון.',
+          sigs: [{ p: 1, cx: 123.6, y: 544.4, w: 100, h: 30 }] },
+      ],
+      fields: [
+        { k: 'name', hidden: true }, { k: 'name2', hidden: true },
+        { k: 'd_date', auto: 'date', final: true, p: 1, x0: 454, x1: 512, y: 459, s: 11, f: 'r', white: [453, 449.5, 513.5, 462] },
+        { k: 'l_date1', auto: 'date', final: true, p: 1, x0: 124.5, x1: 182.5, y: 638, s: 11, f: 'r', white: [124, 628.5, 183.5, 640.5] },
+        { k: 'l_date2', auto: 'date', final: true, p: 1, x0: 438, x1: 496, y: 732.4, s: 11, f: 'r', white: [437.5, 723, 497, 735] },
+      ],
+      sigs: [],
+      stamps: [{ p: 1, cx: 84, y: 753, w: 66 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
