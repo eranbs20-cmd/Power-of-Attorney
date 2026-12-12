@@ -1420,6 +1420,17 @@
       sigs: [{ p: 1, cx: 162, y: 285, w: 100, h: 36 }],
       stamps: [{ p: 0, cx: 162, y: 556, w: 70 }, { p: 1, cx: 162, y: 457, w: 70 }],
     },
+    // ---- 100: internal confirmation only (Khaznov, 12.12.2026, A4, 1 page, enc:doc), signed by the client alone: no lawyer stamp.
+    100: {
+      key: 'confReadM', file: 'enc:doc', encFile: true, title: 'אישור קריאת המסמכים שהוגשו',
+      confirm: 'קראתי את האישור במלואו, ואני מאשר שתוכנו נכון.',
+      intro: 'זה האישור על קריאת המסמכים שהוגשו, שעליו לא חתמת בפגישה. קרא אותו, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". התאריך ייכנס אוטומטית.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 's_date', auto: 'date', signed: true, p: 0, x0: 102, x1: 170, y: 697, s: 11.5, f: 'r', white: [97, 686, 174, 700] },
+      ],
+      sigs: [{ p: 0, cx: 154, y: 662, w: 100, h: 36 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
