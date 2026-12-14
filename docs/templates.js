@@ -1483,6 +1483,19 @@
       ],
       sigs: [{ p: 10, cx: 162, y: 265, w: 100, h: 36 }, { p: 15, cx: 162, y: 249, w: 100, h: 36 }, { p: 16, cx: 162, y: 257, w: 100, h: 36 }],
     },
+    // ---- 104: ורוניקה פטרסקו, בקשה למזונות זמניים בתלה"מ 32525-12-26 (נוסח 14.12.2026, מעוגל 415 ש"ח, מבוקש 500 ש"ח),
+    // A4, 5 עמודים, enc:doc. תצהיר ואישור בעמוד אינדקס 4. קואורדינטות מ-pdftotext -bbox.
+    104: {
+      key: 'vpZmani3', file: 'enc:doc', encFile: true, title: 'בקשה למזונות זמניים',
+      confirm: "קראתי את המסמך כולו, על כל עמודיו, והבנתי את תוכנו, אף שהוא כתוב בעברית. אני מאשרת שתוכן ההצהרות בו נכון. / Am citit integral documentul, la toate paginile, și am înțeles conținutul lui, deși este redactat în limba ebraică. Confirm că declarațiile din el sunt adevărate.",
+      intro: "זו הבקשה למזונות זמניים לקטין בתיק תלה\"מ 32525-12-26, בנוסח מעודכן. קראי את כל העמודים במלואם (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי \"חתימה\" ואז \"שלח לעורך הדין\". / Aceasta este cererea de pensie de întreținere provizorie pentru copil, în dosarul 32525-12-26, în versiunea actualizată. Citiți integral toate paginile (puteți deschide pe tot ecranul cu butonul de sub document), bifați căsuța de confirmare, apăsați \"חתימה\" și apoi \"שלח לעורך הדין\".",
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 4, x0: 248, x1: 308.4, y: 313.6, s: 10.5, f: 'r', white: [248, 302.5, 308.4, 317.5] },
+      ],
+      sigs: [{ p: 4, cx: 153.7, y: 239.5, w: 100, h: 38 }],
+      stamps: [{ p: 4, cx: 115.8, y: 406.5, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
