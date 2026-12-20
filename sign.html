@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' blob: data:; frame-src blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>חתימה על מסמכים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+  :root{--ink:#1d2742;--ink2:#4a5370;--muted:#7a8199;--navy:#22305a;--navy2:#2f4278;--gold:#b98a2f;--gold-soft:#fbf3e2;--ok:#1f7a4d;--ok-soft:#e7f4ec;--warn:#a8650a;--warn-soft:#fdf1df;--bg:#f3f1ec;--card:#fff;--line:#e6e2d9;--r:16px;
+        --accent:var(--navy);--paper:#fff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:'Heebo',Arial,sans-serif;background:var(--bg);color:var(--ink);direction:rtl;line-height:1.5;padding-bottom:110px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:24px 0 64px}
+  .firm{font-size:13px;font-weight:500;opacity:.8;display:flex;align-items:center;gap:8px}
+  .firm i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px}
+  header h1{margin:12px 0 0;font-size:28px;font-weight:800;line-height:1.2}
+  .intro{background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(29,39,66,.12);padding:20px;margin-top:-46px;position:relative}
+  #intro{margin:0;font-size:15.5px;color:var(--ink2)}
+  #docs{list-style:none;margin:14px 0 0;padding:0;counter-reset:d;display:grid;gap:8px}
+  #docs:empty{display:none}
+  #docs li{counter-increment:d;background:#f7f6f2;border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:700;display:flex;gap:10px;align-items:center}
+  #docs li::before{content:counter(d);flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  #confirm-wrap{margin:14px 0 0!important;padding:12px 14px!important;background:var(--gold-soft)!important;border:1px solid #efdcb3!important;border-radius:12px!important;font-size:14.5px!important;font-weight:700;color:#5a4414;line-height:1.6}
+  #confirm-wrap input{accent-color:var(--ok)}
+  #choice-wrap{display:none;margin:14px 0 0;padding:12px 14px;background:#fff;border:2px solid var(--navy);border-radius:12px}
+  #choice-wrap b{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px}
+  #choice-wrap label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5;cursor:pointer}
+  #choice-wrap label.on{background:var(--ok-soft)}
+  #choice-wrap input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
+  #ask{display:none;background:var(--card);margin:14px 0 0;border-radius:var(--r);padding:16px 18px;box-shadow:0 0 0 2px #e8cf96,0 6px 18px rgba(185,138,47,.15)}
+  #ask h2{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink)}
+  #ask p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+  #ask label{display:block;font-size:14.5px;font-weight:700;margin:12px 0 6px}
+  #ask input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;direction:rtl;background:#fcfbf8;color:var(--ink)}
+  #ask input:focus{outline:none;border-color:var(--navy2);background:#fff}
+  #ask input.bad{border-color:#c0392b;background:#fdecea}
+  #ask .save{margin-top:14px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+  .docwrap{background:var(--card);border-radius:var(--r);margin:14px 0 0;padding:8px;box-shadow:0 1px 2px rgba(29,39,66,.06),0 4px 14px rgba(29,39,66,.05)}
+  #preview{width:100%;height:72vh;min-height:420px;border:none;background:#525659;display:block;border-radius:10px}
+  .full{display:block;margin:12px auto 0;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+       border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center;z-index:20;box-shadow:0 -6px 20px rgba(29,39,66,.06)}
+  .btn{border:none;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;flex:1;max-width:250px;white-space:nowrap}
+  .btn.sign{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(34,48,90,.25)}
+  .btn.send{background:var(--ok);color:#fff;box-shadow:0 4px 12px rgba(31,122,77,.3)}
+  .btn.id{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.id.done{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+  .btn.send:disabled{background:#a9c4b4;box-shadow:none}
+  .modal{position:fixed;inset:0;background:rgba(20,26,44,.55);display:none;align-items:center;justify-content:center;z-index:50}
+  .card{background:#fff;border-radius:18px;padding:22px;width:92%;max-width:520px;text-align:center}
+  .card h2{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--ink)}
+  .card p{margin:0 0 12px;font-size:14.5px;color:var(--ink2);line-height:1.65}
+  .card button{font-family:inherit;font-weight:700;border-radius:10px!important}
+  #sig-canvas{border:2px dashed #cfc8b8;border-radius:12px;touch-action:none;background:#fff;display:block;width:100%;height:190px}
+  .row{display:flex;gap:8px;margin-top:12px}
+  .row button{flex:1;border:none;border-radius:10px;padding:12px 6px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+  #toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:500;z-index:60;display:none;max-width:90vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  #wv{display:none;background:var(--gold);color:#fff;padding:10px 14px;font-size:13.5px;font-weight:500;text-align:center;line-height:1.5}
+  @media (max-width:560px){header{padding:20px 0 60px} header h1{font-size:23px} .intro{padding:16px} .bar{gap:8px;padding-inline:10px} .btn{font-size:14.5px;padding:13px 6px} #preview{height:64vh}}
+</style>
+</head>
+<body>
+<div id="wv">⚠ כדי לשלוח את הקובץ החתום — פתחו את הדף בדפדפן Chrome או Safari: ⋮ ← "פתח בדפדפן"<br>
+  <button type="button" id="wv-copy" style="margin-top:6px;background:#fff;color:#22305a;border:none;border-radius:6px;padding:5px 14px;font-weight:bold;font-family:inherit">📋 העתק קישור</button></div>
+<header><div class="wrap">
+  <div class="firm"><i>עב</i>עו"ד ערן בן שושן · דיני משפחה</div>
+  <h1>מסמכים לחתימה</h1>
+</div></header>
+<main class="wrap">
+<div class="intro">
+  <p id="intro">טוען את המסמכים…</p>
+  <ol id="docs"></ol>
+  <label id="confirm-wrap" style="display:none;margin:8px 0 0;padding:8px 10px;background:#fff7e6;border:1px solid #e0b252;border-radius:8px;font-size:14px;font-weight:bold;line-height:1.5;cursor:pointer"><input type="checkbox" id="confirm-read" style="width:18px;height:18px;vertical-align:middle;margin-left:6px"><span id="confirm-text"></span></label>
+  <div id="choice-wrap" role="radiogroup" aria-labelledby="choice-label"><b id="choice-label"></b><div id="choice-opts"></div></div>
+</div>
+<section id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2>
+  <p>מלאי את הפרטים, לחצי "שמור פרטים" ובדקי שהם הופיעו במסמך. שדות עם * הם חובה.</p>
+  <div id="ask-fields"></div>
+  <button type="button" class="save" id="ask-save">💾 שמור פרטים</button>
+</section>
+<div class="docwrap"><iframe id="preview" title="המסמכים לחתימה"></iframe></div>
+<button type="button" class="full" id="open-full">📄 פתח את המסמכים במסך מלא</button>
+</main>
+<div class="bar">
+  <button type="button" class="btn id" id="btn-id" style="display:none">📷 ת.ז – צד קדמי</button>
+  <input type="file" id="id-input" accept="image/*" style="display:none">
+  <button type="button" class="btn sign" id="btn-sign">✍ חתימה</button>
+  <button type="button" class="btn send" id="btn-send" disabled>✅ שלח לעורך הדין</button>
+</div>
+
+<div class="modal" id="sig-modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>חתימה</h2>
+    <p>חתמו באצבע במסגרת. החתימה תופיע בכל המקומות המסומנים "חתימת המבקש" בכל המסמכים.</p>
+    <canvas id="sig-canvas" width="700" height="300"></canvas>
+    <div class="row">
+      <button type="button" id="sig-save" style="background:#22305a;color:#fff">שמור חתימה</button>
+      <button type="button" id="sig-clear" style="background:#f0f0f0;color:#444">נקה</button>
+      <button type="button" id="sig-close" style="background:#f0f0f0;color:#444">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="send-modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:36px">✅</div>
+    <h2>הקובץ החתום מוכן</h2>
+    <p style="text-align:right">1. הקובץ <b>ירד</b> למכשיר.<br>2. לחצו "פתח וואטסאפ" — הצ'אט עם עו"ד ערן בן שושן ייפתח.<br>3. לחצו 📎 ← <b>מסמך</b> ← בחרו את הקובץ שירד, ושלחו.</p>
+    <button type="button" id="send-wa" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📲 פתח וואטסאפ</button>
+    <button type="button" id="send-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">סגור</button>
+  </div>
+</div>
+<div class="modal" id="box-modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:40px">✅</div>
+    <h2>המסמך נשלח לעורך הדין</h2>
+    <p id="box-text" style="text-align:right">הקובץ החתום נשלח מוצפן ישירות למשרד עו"ד ערן בן שושן. אין צורך לשלוח אותו בוואטסאפ.</p>
+    <div id="otp-wrap" style="display:none;margin:4px 0 12px;padding:12px;background:#eefaf2;border:1px solid #9fd8b4;border-radius:10px;text-align:right">
+      <p style="margin:0 0 8px;font-weight:bold">שלב אחרון וחובה: אישור מהטלפון שלכם</p>
+      <p style="margin:0 0 10px;font-size:14px">בלי האישור עורך הדין לא יכול לקבל את המסמך. לחצו על הכפתור, תיפתח הודעה מוכנה למשרד, ונשאר רק ללחוץ "שלח".</p>
+      <button type="button" id="otp-wa" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">✅ אישור בוואטסאפ</button>
+      <button type="button" id="otp-sms" style="margin-top:8px;background:#fff;color:#1f7a4d;border:1px solid #9fd8b4;border-radius:8px;padding:10px;width:100%;font-family:inherit">אין וואטסאפ? אישור ב-SMS</button>
+    </div>
+    <button type="button" id="box-dl" style="background:#22305a;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">⬇ שמירת עותק במכשיר</button>
+    <button type="button" id="box-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">סגור</button>
+  </div>
+</div>
+<div class="modal" id="sent-modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:36px">📄</div>
+    <h2>בדקו שהקובץ הגיע</h2>
+    <p style="text-align:right">פתחו בוואטסאפ את הצ'אט עם <b>עו"ד ערן בן שושן</b> וודאו שמופיע שם <b>קובץ PDF</b> (לא צילום מסך).<br>אם הקובץ לא הגיע: לחצו "הורדת הקובץ החתום", ואז בצ'אט עם עורך הדין לחצו 📎 ← <b>מסמך</b> ← בחרו את הקובץ ושלחו.</p>
+    <button type="button" id="sent-dl" style="background:#22305a;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">⬇ הורדת הקובץ החתום</button>
+    <button type="button" id="sent-wa" style="margin-top:8px;background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📲 פתח את הצ'אט עם עורך הדין</button>
+    <button type="button" id="sent-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">הקובץ הגיע, סגור</button>
+  </div>
+</div>
+<div class="modal" id="fail-modal" role="alertdialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:36px">📤</div>
+    <h2>שליחת הקובץ החתום</h2>
+    <p id="fail-text" style="text-align:right"></p>
+    <button type="button" id="fail-share" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📤 שליחה בוואטסאפ – נסו שוב</button>
+    <button type="button" id="fail-copy" style="display:none;background:#25d366;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📋 העתק קישור לפתיחה ב-Chrome</button>
+    <button type="button" id="fail-dl" style="margin-top:8px;background:#22305a;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">⬇ הורדת הקובץ החתום</button>
+    <button type="button" id="fail-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">סגור</button>
+    <p id="fail-why" style="margin:10px 0 0;font-size:10.5px;color:#999;direction:ltr;text-align:left;word-break:break-all"></p>
+  </div>
+</div>
+<div class="modal" id="id-modal" role="alertdialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:36px">🪪</div>
+    <h2>חסר צילום תעודת זהות</h2>
+    <p id="id-modal-text"></p>
+    <button type="button" id="id-now" style="background:#22305a;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📷 לצלם עכשיו</button>
+    <button type="button" id="id-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">סגור</button>
+  </div>
+</div>
+<div class="modal" id="fwd-modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div style="font-size:36px">📤</div>
+    <h2 id="fwd-title">הקישור לחתימה השנייה מוכן</h2>
+    <p id="fwd-text" style="text-align:right">אם וואטסאפ נפתח – בחר את איש הקשר ושלח. אם לא, לחץ "העתק הודעה" והדבק אותה בצ'אט. המסמך יגיע לעורך הדין רק אחרי ששני הצדדים חתמו.</p>
+    <button type="button" id="fwd-copy" style="background:#22305a;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:bold;width:100%;font-family:inherit">📋 העתק הודעה</button>
+    <button type="button" id="fwd-close" style="margin-top:8px;background:#f0f0f0;color:#555;border:none;border-radius:8px;padding:10px;width:100%;font-family:inherit">סגור</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script src="docs/templates.js?v=101"></script>
+<script src="docs/sign-core.js?v=17"></script>
+<script>
+const LAWYER_WA = '972522499887';
+// Encrypted receipt box (office_box.py / gas/Code.gs v2, Apps Script URL ending in /exec). Empty = old WhatsApp-only flow.
+// The box sees only sid (hash of the token), an auth proof, and AES-GCM ciphertext keyed from the token.
+const BOX = ''; // 19.11.2026: box disabled — uploads could not be opened at the office (no working office_box.py / key passphrase). Previous URL: https://script.google.com/macros/s/AKfycbzuXSR4wDqpVqkNA5HwlFl-Yzob3WVgCDYm4jczZ3JDPHA--U0JBmtb9ai7tmm2TKl8/exec
+// Office public key (RSA-OAEP 3072, SPKI base64): only the office Mac can open what is sent. office_box.py keygen.
+const BOX_PUB = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwMHuSbHv+so8WoZIOLsPieSJcp1tiumrOeBOFzphqGY6HWdW4M3nMCDI1vJjG0H2OlP39Bkb10tg24Z7bWBUf6ZPpNn1ImGJ2X+4tvNV//S6emRn56ivxPDMxCfsqVjv/ZP9UqsgznF1jAMxeBlWQpNmyj2Xgpga/PCLamsjgSC+xEUmvvDGRUAsWmFK+NmjHbFGxDYciBPQDIKh/0nlYnCZC2HyhBqWjpJOg5pIPCp6JWKDBC+0TjwfTYLq2BToRfAxW9ESZpWsS0u5teUEhBLFEBTxMD0yaPe6Rjj5Tyg0FsOVfn4aoQan3V8QgKEQZXzqn4rHRXNY0YyHxTITtopaU2KNbRtZXHpdqjYYcqnpOrTJGPUECaOR/jb70xROTwQFtQDQZiAEzjn81iLNdNjj+7sSAqcjELBBfpt2gpzYlf6eaxTzTldkx+nNMqBlLwAD8rnWdScGVrAytNE4aFLsLVdWQtYs3Ia0mmV9QYe8HG0K2oBxocwd617VHsF7AgMBAAE=';
+let BOXID = null, OTP = null, OTP_SENT = false;
+// Reverse confirmation: after sending, the client sends a ready-made message with a code to the office number from
+// their own phone. code = 8 digits of SHA-256('o:' + token + ':' + hex SHA-256(signed PDF)): bound to this link and
+// to the exact file sent, so the office Mac (office_box.py fetch) recomputes it and finds it in WhatsApp/Messages.
+const OFFICE_PHONE = '972522499887';
+async function otpCode(token, pdf) {
+  const hx = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const h1 = hx(await crypto.subtle.digest('SHA-256', pdf));
+  const h2 = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('o:' + token + ':' + h1)));
+  const n = ((h2[0] * 2 ** 32) + (h2[1] << 24 >>> 0) + (h2[2] << 16) + (h2[3] << 8) + h2[4]) % 1e8;
+  const d = String(n).padStart(8, '0'); return d.slice(0, 4) + '-' + d.slice(4);
+}
+function otpMessage() {
+  return 'אישור חתימה דיגיטלית\nאני ' + clientName() + ' מאשר/ת שחתמתי על ' + (LAST ? LAST.name.replace(/\.pdf$/i, '').split(' - ')[0].replace(/ חתום$/, '') : 'המסמך') +
+    ' ושלחתי אותו למשרד.\nקוד אימות: ' + OTP;
+}
+// sid = the request's own file name (sha256('f:'+t)[:8]); the box accepts it only while docs/l/<sid>.bin is live.
+// tag = sha256('e:'+t): lets the office drop events that did not come from this link. The token itself travels
+// only inside the office-key encryption, so the office can prove the upload came from the link.
+async function boxIds(t) {
+  const enc = new TextEncoder(), h = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+  const hx = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return { sid: hx((await h('f:' + t)).slice(0, 8)), tag: hx(await h('e:' + t)), token: t };
+}
+// Apps Script web app: one POST URL, text/plain body (no CORS preflight), answer {status,...} after a redirect.
+function boxPost(o, keepalive) {
+  return fetch(BOX, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o),
+    redirect: 'follow', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: !!keepalive }).then(r => r.json());
+}
+// Each event carries x = proof sealed to the office key (token + who + which documents), so the office
+// dashboard can show who opened/signed. Only the link holder can make a proof that matches the sid.
+async function boxEvent(type) {
+  if (!BOX || !BOXID) return;
+  let x;
+  try {
+    x = await sealForOffice({ v: 3, token: BOXID.token, type, name: clientName(), stage: STAGE,
+      docs: (DOCS || []).map(d => SIGN_TEMPLATES[d.code] ? SIGN_TEMPLATES[d.code].title : d.code) }, new Uint8Array(0));
+  } catch (e) {}
+  try { boxPost({ op: 'e', sid: BOXID.sid, tag: BOXID.tag, type, ua: navigator.userAgent, x }, true).catch(() => {}); } catch (e) {}
+}
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+// returns 'ok' | 'dup' | null (failed -> caller falls back to WhatsApp)
+async function boxUpload(blob) {
+  if (!BOX || !BOXID || !BOX_PUB || BOX_PUB.length < 100) return null;
+  try {
+    const pdf = new Uint8Array(await blob.arrayBuffer());
+    const data = await sealForOffice({ v: 2, otp: OFFICE_PHONE, token: BOXID.token, signedAt: new Date().toISOString(),
+      ua: navigator.userAgent, docs: DOCS.map(d => d.code), name: clientName(), file: LAST && LAST.name }, pdf);
+    const r = await boxPost({ op: 'u', sid: BOXID.sid, tag: BOXID.tag, ua: navigator.userAgent, data });
+    if (r.status === 200) { try { OTP = await otpCode(BOXID.token, pdf); } catch (e) { OTP = null; } return 'ok'; }
+    return r.status === 409 ? 'dup' : null;
+  } catch (e) { return null; }
+}
+// [0x02][len16][RSA-OAEP(aesKey)][iv12][AES-GCM([len32][meta json][payload])] -> base64. Only the office Mac opens it.
+async function sealForOffice(metaObj, pdf) {
+  const meta = new TextEncoder().encode(JSON.stringify(metaObj));
+  const plain = new Uint8Array(4 + meta.length + pdf.length);
+  new DataView(plain.buffer).setUint32(0, meta.length); plain.set(meta, 4); plain.set(pdf, 4 + meta.length);
+  const aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, plain));
+  const pub = await crypto.subtle.importKey('spki', Uint8Array.from(atob(BOX_PUB), c => c.charCodeAt(0)),
+    { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const wrapped = new Uint8Array(await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pub, await crypto.subtle.exportKey('raw', aes)));
+  const body = new Uint8Array(3 + wrapped.length + 12 + ct.length);
+  body[0] = 2; body[1] = wrapped.length >> 8; body[2] = wrapped.length & 255;
+  body.set(wrapped, 3); body.set(iv, 3 + wrapped.length); body.set(ct, 15 + wrapped.length);
+  return b64(body);
+}
+const $ = id => document.getElementById(id);
+let TWO = null, STAGE = 1, TOKEN = null, TKEY = null, PS = [], PD = [], PP = [], DATE2 = null, PREP = null, STROKES = [], PARTY = null;
+// multi-party documents (twoStep): N = number of parties; STAGE k = party k signs; STAGE N+1 = the lawyer's finished copy.
+// PS/PD/PP = signatures (PNG), dates and sealed strokes of the parties who already signed, in order.
+const NP = () => TWO ? TWO.parties.length : 2, DONE = () => NP() + 1;
+const pName = i => DOCS[0].values[TWO.parties[i].k];
+const joinHe = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' ו' + a[a.length - 1];
+const allNames = () => joinHe(TWO.parties.map((q, i) => pName(i)));
+let CHOICES = null, CHOICE = null;
+let CONFIRM = null, DOCS = null, SIG = null, IDPHOTO = null, IDSEFACH = null, NEED_ID = false, NO_SIGN = false, previewURL = null, origHref = location.href;
+const cache = {};
+async function getBytes(p) {
+  if (cache[p]) return cache[p];
+  const r = await fetch(p + (p.startsWith('docs/') ? '?v=1' : ''));
+  if (!r.ok) throw new Error('לא נמצא: ' + p);
+  return (cache[p] = new Uint8Array(await r.arrayBuffer()));
+}
+function today() { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
+function toast(msg, cls) {
+  const t = $('toast'); t.textContent = msg; t.style.background = cls === 'err' ? '#c0392b' : cls === 'ok' ? '#1a6b3a' : '#333'; t.style.display = 'block';
+  if (cls) setTimeout(() => { if (t.textContent === msg) t.style.display = 'none'; }, cls === 'ok' ? 3000 : 7000);
+}
+function firstName(n) { return (n || '').trim().split(/\s+/)[0] || ''; }
+function clientName() {
+  if (TWO && PARTY) return firstName(DOCS[0].values[PARTY.k]);
+  for (const d of DOCS) { const v = d.values; if (v.a_first) return (v.a_first + ' ' + (v.a_last || '')).trim(); if (v.name) return v.name.replace(/,$/, ''); }
+  return 'לקוח';
+}
+// The lawyer stamp is never sent to the client's device: the signed copy records where it goes (PDF keywords)
+// and the office stamps it locally after the copy comes back (office_box.py fetch).
+async function render() {
+  if (!DOCS) throw new Error('הקישור לא נטען. חזרו לוואטסאפ ולחצו שוב על הקישור שעורך הדין שלח.');
+  toast('מכין את המסמכים…');
+  const ex = { idPhotos: [IDPHOTO, IDSEFACH].filter(Boolean), choice: CHOICE };
+  const d2 = TWO && STAGE === DONE() ? DATE2 : today();
+  if (TWO) { ex.partySigs = [...PS, SIG]; ex.partyDates = [...PD, SIG ? d2 : null]; ex.complete = STAGE >= NP() && !!SIG; }
+  const v = ++RV; RENDERING = true;
+  let bytes; try { bytes = await SIGN_CORE.build(PDFLib, fontkit, getBytes, DOCS, TWO ? null : SIG, d2, ex); } finally { if (v === RV) RENDERING = false; }
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  if (v === RV) { READY = { blob, sig: SIG }; } // the newest render is the current state: send can use it at once
+  if (previewURL) URL.revokeObjectURL(previewURL);
+  previewURL = URL.createObjectURL(blob);
+  $('preview').src = previewURL + '#toolbar=0&navpanes=0';
+  $('toast').style.display = 'none';
+  return blob;
+}
+// signature pad
+(function () {
+  const c = $('sig-canvas'); let drawing = false, lx = 0, ly = 0;
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.addEventListener('pointerdown', e => { drawing = true; [lx, ly] = pos(e); STROKES.push([[Math.round(lx), Math.round(ly)]]); c.setPointerCapture(e.pointerId); e.preventDefault(); });
+  c.addEventListener('pointermove', e => {
+    if (!drawing) return; const [x, y] = pos(e); const ctx = c.getContext('2d');
+    ctx.strokeStyle = '#1a3fa8'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke(); lx = x; ly = y;
+    const st = STROKES[STROKES.length - 1], q = [Math.round(x), Math.round(y)], l = st && st[st.length - 1];
+    if (st && (q[0] !== l[0] || q[1] !== l[1])) st.push(q);
+  });
+  c.addEventListener('pointerup', () => drawing = false); c.addEventListener('pointercancel', () => drawing = false);
+})();
+function trimmedPng(canvas) {
+  const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, d = ctx.getImageData(0, 0, w, h).data;
+  let x0 = w, x1 = 0, y0 = h, y1 = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (x1 < x0) return null;
+  const p = 3, t = document.createElement('canvas'); t.width = x1 - x0 + p * 2; t.height = y1 - y0 + p * 2;
+  t.getContext('2d').drawImage(canvas, x0 - p, y0 - p, t.width, t.height, 0, 0, t.width, t.height);
+  const b64 = t.toDataURL('image/png').split(',')[1];
+  return Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+}
+$('btn-sign').onclick = () => {
+  if (ASK.length && !askComplete()) { toast(TWO ? 'יש למלא את מספר תעודת הזהות וללחוץ "שמור פרטים" לפני החתימה' : 'יש למלא ולשמור את פרטי הצד השני לפני החתימה', 'err'); $('ask').scrollIntoView({behavior:'smooth'}); return; }
+  if (CHOICES && CHOICE == null) { toast('יש לבחור אפשרות אחת לפני החתימה', 'err'); $('choice-wrap').scrollIntoView({behavior:'smooth'}); return; }
+  if (CONFIRM && !$('confirm-read').checked) { toast('יש לקרוא את כל המסמך ולסמן את תיבת האישור לפני החתימה', 'err'); $('confirm-wrap').scrollIntoView({behavior:'smooth'}); return; } const c = $('sig-canvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); STROKES = []; $('sig-modal').style.display = 'flex'; };
+$('sig-clear').onclick = () => { const c = $('sig-canvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); STROKES = []; };
+$('sig-close').onclick = () => { $('sig-modal').style.display = 'none'; };
+$('sig-save').onclick = async () => {
+  const png = trimmedPng($('sig-canvas'));
+  if (!png) { toast('יש לחתום במסגרת תחילה', 'err'); return; }
+  SIG = png; $('sig-modal').style.display = 'none'; boxEvent('sign');
+  if (TWO && STAGE < DONE()) { PREP = null; prepareTwo().catch(e => toast('שגיאה: ' + e.message, 'err')); }
+  try { await render(); updateSend(); $('btn-sign').textContent = '✍ חתימה מחדש';
+    if (NEED_ID && !idDone()) toast('✓ החתימה נוספה. עכשיו צלמי את תעודת הזהות מקדימה ואת הספח (שתי תמונות)', 'ok'); else toast('✓ החתימה נוספה לכל המסמכים', 'ok'); }
+  catch (e) { toast('שגיאה: ' + e.message, 'err'); }
+};
+$('open-full').onclick = () => { if (previewURL) window.open(previewURL, '_blank'); };
+function updateSend() { $('btn-send').disabled = !(SIG || NO_SIGN); } // a missing ID photo is caught on click, with a pop-up
+// ID: two photos — the front of the card, then the ספח (the attached leaf with the address and children)
+function idDone() { return !!(IDPHOTO && IDSEFACH); }
+function idLabel() {
+  const b = $('btn-id');
+  if (!IDPHOTO) { b.textContent = '📷 ת.ז – צד קדמי'; b.classList.remove('done'); }
+  else if (!IDSEFACH) { b.textContent = '📷 עכשיו הספח'; b.classList.remove('done'); }
+  else { b.textContent = '✓ ת.ז וספח צורפו'; b.classList.add('done'); }
+}
+function idMissing() { return !IDPHOTO && !IDSEFACH ? 'צילום של תעודת הזהות מקדימה וצילום של הספח' : !IDPHOTO ? 'צילום של תעודת הזהות מקדימה' : 'צילום של הספח (הדף המצורף לתעודה, עם הכתובת והילדים)'; }
+$('btn-id').onclick = () => {
+  if (idDone()) { if (!confirm('לצלם מחדש את תעודת הזהות ואת הספח?')) return; IDPHOTO = null; IDSEFACH = null; idLabel(); render().catch(() => {}); }
+  toast(!IDPHOTO ? 'צלמי את תעודת הזהות מקדימה — כל התעודה בתוך התמונה, בלי סנוור' : 'עכשיו צלמי את הספח — פתוח, כל הדף בתוך התמונה');
+  $('id-input').click();
+};
+$('id-input').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b64 = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+    const img = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+    const first = !IDPHOTO; if (first) IDPHOTO = img; else IDSEFACH = img;
+    idLabel(); await render(); updateSend();
+    toast(first ? '✓ הצד הקדמי צורף. עכשיו לחצי "📷 עכשיו הספח" וצלמי את הספח' : '✓ הספח צורף', 'ok');
+  } catch (err) { toast('לא הצלחתי לקרוא את התמונה — נסו לצלם שוב', 'err'); }
+  e.target.value = '';
+};
+$('btn-send').onclick = async () => {
+  if (!SIG && !NO_SIGN) { toast('יש לחתום תחילה', 'err'); return; }
+  if (TWO && STAGE < DONE()) return sendTwo();
+  if (TWO && STAGE === DONE()) return downloadSigned();
+  if (NEED_ID && !idDone()) { $('id-modal-text').textContent = 'אי אפשר לשלוח לפני שמצרפים ' + idMissing() + '. צלמי בבירור, ואז לחצי שוב "שלח לעורך הדין".'; $('id-modal').style.display = 'flex'; return; }
+  try {
+    // Use the PDF already built when the client signed: any wait here (rebuilding the PDF) can expire the tap's
+    // "user activation" on a slow phone, and then the share sheet silently refuses to open.
+    const blob = (READY && READY.sig === SIG && !RENDERING) ? READY.blob : await render();
+    const main = DOCS.filter(d => !SIGN_TEMPLATES[d.code].appendix);
+    const label = main.length === 1 ? SIGN_TEMPLATES[main[0].code].title.replace(/[()"']/g, '').trim() : 'מסמכים';
+    const name = TWO ? TWO.title + ' חתום - ' + allNames() + '.pdf'
+      : label + (NO_SIGN ? '' : ' חתום') + ' - ' + clientName().replace(/["'\/\\:]/g, '') + '.pdf';
+    LAST = { blob, name };
+    let sent = null;
+    if (BOX && BOXID) { // Apps Script answers in ~5-15s: show progress and block a second tap meanwhile
+      const btn = $('btn-send'), txt = btn.textContent; btn.disabled = true; btn.textContent = '⏳ שולח לעורך הדין... נא להמתין';
+      try { sent = await boxUpload(blob); } finally { btn.disabled = false; btn.textContent = txt; }
+    }
+    if (sent) {
+      $('box-text').textContent = sent === 'dup' ? 'המסמך כבר נשלח לעורך הדין קודם לכן. אין צורך לשלוח שוב.'
+        : 'הקובץ החתום נשלח מוצפן ישירות למשרד עו"ד ערן בן שושן. אין צורך לשלוח אותו בוואטסאפ.';
+      $('otp-wrap').style.display = (sent === 'ok' && OTP) ? 'block' : 'none'; OTP_SENT = false;
+      if (sent === 'ok' && OTP) $('box-text').textContent = 'הקובץ החתום נשלח מוצפן ישירות למשרד עו"ד ערן בן שושן.';
+      $('box-modal').style.display = 'flex'; return;
+    }
+    // Samsung Internet refuses (NotAllowedError) files with a long Hebrew name: use a plain name there from the start.
+    await shareLast(isSamsung());
+  } catch (e) { sendFailed('build: ' + (e.name || '') + ' ' + e.message); }
+};
+let LAST = null, READY = null, RV = 0, RENDERING = false;
+function inAppBrowser() { const ua = navigator.userAgent || ''; return /FBAN|FBAV|Instagram|Line\/|Twitter|MicroMessenger|WhatsApp/i.test(ua) || (/Android/.test(ua) && /\bwv\b/.test(ua)); }
+// Share the file ALONE: with text + file, WhatsApp on iPhone often keeps only the text and drops the PDF.
+// asciiName: retry with a plain file name (some Android share targets reject long non-Latin names).
+function isSamsung() { return /SamsungBrowser/i.test(navigator.userAgent || ''); }
+function plainName() { const d = new Date(); return 'signed-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.pdf'; }
+async function shareLast(asciiName) {
+  if (!LAST) return;
+  const file = new File([LAST.blob], asciiName ? plainName() : LAST.name, { type: 'application/pdf' });
+  let can = false; try { can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+  if (!can) return sendFailed(inAppBrowser() ? 'inapp' : 'noshare');
+  try { await navigator.share({ files: [file] }); $('fail-modal').style.display = 'none'; $('sent-modal').style.display = 'flex'; }
+  catch (se) {
+    if (se.name === 'AbortError') { toast('השליחה לא הושלמה. לחצי שוב "שלח לעורך הדין", בחרי וואטסאפ ואז את עו"ד ערן בן שושן.', 'err'); return; }
+    // The phone refused the share sheet even with a plain file name: do not leave the client stuck on a retry button.
+    // Save the signed PDF to the phone and show the 3 steps to attach it in the chat with the lawyer.
+    if (SHARE_TRIES > 0) { toast('הקובץ החתום נשמר בטלפון. עכשיו צרפו אותו בצ\'אט עם עורך הדין', 'ok'); return downloadLast(); }
+    sendFailed((se.name || 'Error') + ': ' + (se.message || ''));
+  }
+}
+function sendFailed(why) {
+  const inapp = why === 'inapp';
+  $('fail-text').textContent = inapp
+    ? 'הדף נפתח בתוך אפליקציה ולא בדפדפן, ומשם אי אפשר לשלוח קבצים. לחצו "העתק קישור", פתחו את Chrome, הדביקו בשורת הכתובת, חתמו ושלחו משם.'
+    : why === 'noshare' ? 'הדפדפן הזה לא פותח שליחה ישירה. לחצו "הורדת הקובץ החתום", ואז בצ\'אט עם עורך הדין בוואטסאפ 📎 ← מסמך ← בחרו את הקובץ ושלחו.'
+    : 'השליחה לא נפתחה. נסו שוב בכפתור הירוק. אם גם זה לא עובד: לחצו "הורדת הקובץ החתום", ואז בצ\'אט עם עורך הדין 📎 ← מסמך ← בחרו את הקובץ.';
+  $('fail-share').style.display = (inapp || why === 'noshare') ? 'none' : '';
+  $('fail-copy').style.display = inapp ? '' : 'none';
+  $('fail-why').textContent = 'קוד לעורך הדין: ' + why + ' | ' + (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 140);
+  $('sent-modal').style.display = 'none'; $('fail-modal').style.display = 'flex';
+}
+function downloadLast() {
+  if (!LAST) return;
+  const u = URL.createObjectURL(LAST.blob), a = document.createElement('a'); a.href = u; a.download = LAST.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  $('sent-modal').style.display = 'none'; $('fail-modal').style.display = 'none'; $('send-modal').style.display = 'flex';
+}
+$('id-now').onclick = () => { $('id-modal').style.display = 'none'; $('id-input').click(); };
+$('id-close').onclick = () => { $('id-modal').style.display = 'none'; };
+// ---- two-party documents: the first signature travels to the second party inside her link, encrypted.
+// payload bytes: [1][date dd/mm/yyyy x10][n strokes][per stroke: n points (2 bytes), x0,y0 (2+2 bytes), then dx,dy as int8]
+function encStrokes(date, id) {
+  const out = id === undefined ? [1, ...new TextEncoder().encode(date)] : [2, ...new TextEncoder().encode(date), id.length, ...new TextEncoder().encode(id)];
+  const strokes = STROKES.filter(s => s.length);
+  out.push(strokes.length & 255, strokes.length >> 8);
+  for (const s of strokes) {
+    const pts = [s[0]]; // split long jumps so every delta fits in int8
+    for (let i = 1; i < s.length; i++) { let [px, py] = pts[pts.length - 1]; const [x, y] = s[i];
+      const n = Math.ceil(Math.max(Math.abs(x - px), Math.abs(y - py)) / 127) || 1;
+      for (let j = 1; j <= n; j++) pts.push([Math.round(px + (x - px) * j / n), Math.round(py + (y - py) * j / n)]); }
+    out.push(pts.length & 255, pts.length >> 8, pts[0][0] & 255, pts[0][0] >> 8, pts[0][1] & 255, pts[0][1] >> 8);
+    for (let i = 1; i < pts.length; i++) out.push((pts[i][0] - pts[i - 1][0]) & 255, (pts[i][1] - pts[i - 1][1]) & 255);
+  }
+  return new Uint8Array(out);
+}
+function decStrokes(b) {
+  if (b[0] !== 1 && b[0] !== 2) throw new Error('bad payload');
+  const date = new TextDecoder().decode(b.slice(1, 11)); let i = 11, id = '';
+  if (b[0] === 2) { id = new TextDecoder().decode(b.slice(12, 12 + b[11])); i = 12 + b[11]; } const n = b[i] | (b[i + 1] << 8); i += 2; const strokes = [];
+  for (let k = 0; k < n; k++) { const m = b[i] | (b[i + 1] << 8); let x = b[i + 2] | (b[i + 3] << 8), y = b[i + 4] | (b[i + 5] << 8); i += 6;
+    const s = [[x, y]]; for (let j = 1; j < m; j++) { x += (b[i] << 24) >> 24; y += (b[i + 1] << 24) >> 24; i += 2; s.push([x, y]); } strokes.push(s); }
+  return { date, id, strokes };
+}
+function strokesPng(strokes) {
+  const c = document.createElement('canvas'); c.width = 700; c.height = 300; const ctx = c.getContext('2d');
+  ctx.strokeStyle = '#1a3fa8'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const s of strokes) { ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]); for (const p of s.slice(1)) ctx.lineTo(p[0], p[1]); if (s.length === 1) ctx.lineTo(s[0][0] + 0.1, s[0][1]); ctx.stroke(); }
+  return trimmedPng(c);
+}
+async function zip(b, dir) {
+  const S = dir ? CompressionStream : DecompressionStream;
+  const r = new Response(new Blob([b]).stream().pipeThrough(new S('deflate-raw')));
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function seal(raw) {
+  const body = typeof CompressionStream !== 'undefined' ? new Uint8Array([1, ...(await zip(raw, true))]) : new Uint8Array([0, ...raw]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await crypto.subtle.importKey('raw', TKEY, 'AES-GCM', false, ['encrypt']);
+  return SIGN_CORE.B64U.enc(new Uint8Array([...iv, ...new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, body))]));
+}
+async function unseal(t, k) {
+  const pb = SIGN_CORE.B64U.dec(t);
+  const body = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: pb.slice(0, 12) }, k, pb.slice(12)));
+  return body[0] === 1 ? await zip(body.slice(1), false) : body.slice(1);
+}
+const BASE_LINK = () => location.origin + location.pathname.replace(/sign\.html$/, '') + 's#';
+// stage 1: link for the second party (first signature inside). stage 2: link for the lawyer (both signatures + her ID),
+// sent as a plain text message straight to the lawyer's WhatsApp chat — no file, no contact search.
+async function prepareTwo() {
+  if (!STROKES.length) return;
+  const prior = PP.map(x => '.' + x).join('');
+  if (STAGE < NP()) { // forward to the next party (all signatures so far travel inside the link, encrypted)
+    const link = BASE_LINK() + TOKEN + prior + '.' + await seal(encStrokes(today()));
+    const nx = TWO.parties[STAGE], other = firstName(pName(STAGE));
+    const signed = TWO.parties.slice(0, STAGE).map((q, i) => firstName(pName(i)));
+    const who = signed.length === 1 ? signed[0] + (TWO.parties[0].g === 'f' ? ' חתמה על ' : ' חתם על ') : joinHe(signed) + ' חתמו על ';
+    PREP = { link, url: 'https://wa.me/?text=', msg: 'שלום ' + other + ',\n' + who + TWO.title + '. זה הקישור לחתימה שלך:\n' + link +
+      '\n' + (nx.hint || TWO.hint2 || 'קראי את ההסכם, מלאי את מספר תעודת הזהות, לחצי "חתימה" ואז "שלח לעורך הדין".').replace(/\{next\}/g, STAGE + 1 < NP() ? firstName(pName(STAGE + 1)) : '') + '\nעו"ד ערן בן שושן' };
+  } else {
+    const rid = DOCS[0].values.r_id || '';
+    const link = BASE_LINK() + TOKEN + prior + '.' + await seal(encStrokes(today(), rid));
+    PREP = { link, url: 'https://wa.me/' + LAWYER_WA + '?text=', msg: 'שלום עו"ד בן שושן,\n' + allNames() + ' חתמו על ' + TWO.title + '. זה הקישור ' + (TWO.nounTo || 'להסכם') + ' החתום:\n' + link };
+  }
+  FWD = PREP.msg;
+}
+function sendTwo() {
+  if (!PREP) { toast('רגע, מכין את הקישור… נסו שוב בעוד שנייה', 'err'); prepareTwo().catch(() => {}); return; }
+  if (STAGE < NP() && navigator.share) {
+    navigator.share({ text: PREP.msg }).then(() => { $('fwd-modal').style.display = 'flex'; }).catch(se => { if (se.name !== 'AbortError') { location.href = PREP.url + encodeURIComponent(PREP.msg); } });
+    return;
+  }
+  const w = window.open(PREP.url + encodeURIComponent(PREP.msg), '_blank');
+  if (!w) location.href = PREP.url + encodeURIComponent(PREP.msg);
+  if (STAGE < NP() && NP() > 2) { $('fwd-title').textContent = 'הקישור לחתימה של ' + firstName(pName(STAGE)) + ' מוכן';
+    $('fwd-text').textContent = 'אם וואטסאפ נפתח – בחרו את ' + firstName(pName(STAGE)) + ' ושלחו. אם לא, לחצו "העתק הודעה" והדביקו אותה בצ\'אט. המסמך יגיע לעורך הדין רק אחרי שכל החותמים חתמו.'; }
+  if (STAGE === NP()) { $('fwd-title').textContent = 'נפתח צ\'אט עם עו"ד ערן בן שושן';
+    $('fwd-text').textContent = PARTY && PARTY.g === 'm' ? 'בצ\'אט שנפתח כבר כתובה הודעה עם הקישור ' + (TWO.nounTo || 'להסכם') + ' החתום. לחץ על כפתור השליחה ➤. אם הצ\'אט לא נפתח, לחץ "העתק הודעה" ושלח אותה בוואטסאפ ל-052-2499887.' : 'בצ\'אט שנפתח כבר כתובה הודעה עם הקישור ' + (TWO.nounTo || 'להסכם') + ' החתום. לחצי על כפתור השליחה ➤. אם הצ\'אט לא נפתח, לחצי "העתק הודעה" ושלחי אותה בוואטסאפ ל-052-2499887.'; }
+  $('fwd-modal').style.display = 'flex';
+}
+async function downloadSigned() {
+  const blob = await render();
+  const name = TWO.title + ' חתום - ' + allNames() + '.pdf';
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+let FWD = '';
+// ---- fields the client fills in (template field `ask`); `join` fields are composed from them
+let ASK = [];
+function askComplete() { return ASK.every(a => !a.f.req || (a.d.values[a.f.k] || '').trim()); }
+function buildAsk() {
+  const seen = new Set(); ASK = [];
+  DOCS.forEach(d => { const t = SIGN_TEMPLATES[d.code]; (t.fields || []).forEach(f => { if (f.ask && (!f.step || f.step === STAGE) && !seen.has(f.k)) { seen.add(f.k); ASK.push({ d, f, title: t.askTitle }); } }); });
+  if (!ASK.length) return;
+  $('ask-title').textContent = ASK[0].title || 'פרטים להשלמה';
+  const box = $('ask-fields'); box.innerHTML = '';
+  ASK.forEach(a => {
+    const lab = document.createElement('label'); lab.textContent = a.f.ask + (a.f.req ? ' *' : ''); lab.htmlFor = 'ask-' + a.f.k;
+    const inp = document.createElement('input'); inp.id = 'ask-' + a.f.k; inp.value = a.d.values[a.f.k] || ''; inp.autocomplete = 'off';
+    if (a.f.num) { inp.inputMode = 'numeric'; inp.maxLength = 9; } if (a.f.tel) { inp.type = 'tel'; inp.inputMode = 'tel'; }
+    box.appendChild(lab); box.appendChild(inp); a.inp = inp;
+  });
+  $('ask').style.display = 'block';
+}
+$('ask-save').onclick = async () => {
+  let bad = null;
+  ASK.forEach(a => {
+    let v = a.inp.value.replace(/\s+/g, ' ').trim(); a.inp.classList.remove('bad');
+    if (a.f.num) v = v.replace(/\D/g, '');
+    const wrong = (a.f.req && !v) || (a.f.num && v && v.length !== 9) || (a.f.tel && v && v.replace(/\D/g, '').length < 9);
+    if (wrong) { a.inp.classList.add('bad'); bad = bad || a; }
+    a.inp.value = v;
+  });
+  if (bad) { toast(bad.f.num ? 'מספר תעודת זהות צריך להכיל 9 ספרות (או להשאיר ריק)' : 'יש לבדוק את השדה: ' + bad.f.ask, 'err'); bad.inp.focus(); return; }
+  DOCS.forEach(d => { const t = SIGN_TEMPLATES[d.code];
+    ASK.forEach(a => { if (t.fields.some(f => f.k === a.f.k)) d.values[a.f.k] = a.inp.value; });
+    t.fields.filter(f => f.join).forEach(f => { d.values[f.k] = f.join.map(k => d.values[k] || '').join(' ').trim(); }); });
+  if (TWO && SIG) { PREP = null; prepareTwo().catch(() => {}); }
+  try { await render(); toast('✓ הפרטים נשמרו והופיעו במסמך', 'ok'); } catch (e) { toast('שגיאה: ' + e.message, 'err'); }
+};
+$('send-wa').onclick = () => { window.open('https://wa.me/' + LAWYER_WA, '_blank'); $('send-modal').style.display = 'none'; };
+$('send-close').onclick = () => { $('send-modal').style.display = 'none'; };
+$('sent-dl').onclick = () => downloadLast();
+let SHARE_TRIES = 0;
+$('fail-share').onclick = () => { SHARE_TRIES++; shareLast(true); }; // retry (a fresh tap) with a plain file name; if refused again, download
+$('fail-dl').onclick = () => downloadLast();
+$('fail-copy').onclick = () => { try { navigator.clipboard.writeText(origHref); } catch (e) {} $('fail-copy').textContent = '✓ הועתק — פתחו את Chrome והדביקו בשורת הכתובת'; };
+$('fail-close').onclick = () => { $('fail-modal').style.display = 'none'; };
+$('sent-wa').onclick = () => { window.open('https://wa.me/' + LAWYER_WA, '_blank'); };
+$('otp-wa').onclick = () => { if (OTP) OTP_SENT = true; if (OTP) location.href = 'https://wa.me/' + OFFICE_PHONE + '?text=' + encodeURIComponent(otpMessage()); };
+$('otp-sms').onclick = () => { if (OTP) OTP_SENT = true; if (OTP) location.href = 'sms:+' + OFFICE_PHONE + '?&body=' + encodeURIComponent(otpMessage()); };
+$('box-close').onclick = () => {
+  // first tap warns, a second tap closes (never trap the client)
+  if (OTP && !OTP_SENT && $('otp-wrap').style.display === 'block' && !$('box-close').dataset.warned) { $('box-close').dataset.warned = '1'; toast('עוד לא אישרתם מהטלפון. בלי האישור המסמך לא ייקלט — לחצו על "אישור בוואטסאפ"', 'err'); return; } $('box-modal').style.display = 'none';
+  if (OTP && !OTP_SENT && $('otp-wrap').style.display === 'block') toast('המסמך נשלח, אבל עוד חסר האישור מהטלפון. בלי האישור עורך הדין לא יוכל לקבל אותו.', 'err');
+  else toast('תודה! המסמך התקבל אצל עורך הדין ✓', 'ok'); };
+$('box-dl').onclick = () => { if (!LAST) return; const a = document.createElement('a'); a.href = URL.createObjectURL(LAST.blob); a.download = LAST.name; a.click(); };
+$('sent-close').onclick = () => { $('sent-modal').style.display = 'none'; toast('תודה! הקובץ נשלח לעורך הדין ✓', 'ok'); };
+$('fwd-copy').onclick = () => { try { navigator.clipboard.writeText(FWD); $('fwd-copy').textContent = '✓ הועתק'; } catch (e) {} };
+$('fwd-close').onclick = () => { $('fwd-modal').style.display = 'none'; };
+$('wv-copy').onclick = () => { try { navigator.clipboard.writeText(origHref); } catch (e) {} $('wv-copy').textContent = '✓ הועתק — הדביקו בדפדפן'; };
+(function inApp() {
+  const ua = navigator.userAgent || '';
+  if (/FBAN|FBAV|Instagram|Line\/|Twitter|MicroMessenger|WhatsApp/i.test(ua) || (/Android/.test(ua) && /\bwv\b/.test(ua))) $('wv').style.display = 'block';
+})();
+(async function init() {
+  // The token is removed from the address bar once loaded. Android often reloads a background tab (e.g. after
+  // switching to WhatsApp to send), which used to show "link missing". The token is kept in this history entry's
+  // state only (survives reload/tab restore, not readable by any other page of the origin, unlike web storage).
+  let h = location.hash;
+  try { sessionStorage.removeItem('sign-h'); } catch (e) {} // clean up the short-lived earlier approach
+  if (!h || h.length < 2) h = (history.state && typeof history.state.sh === 'string') ? history.state.sh : '';
+  try {
+    const hm = h.match(/^#([A-Za-z0-9_-]{16})((?:\.[A-Za-z0-9_-]{20,}){0,8})$/);
+    if (hm) {
+      // short link: #<token> (16 chars = 96-bit secret). File name and AES key are both derived from the token,
+      // so the repo never shows which file belongs to which link, and nothing readable is stored.
+      const tok = new TextEncoder();
+      const sha = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', tok.encode(t)));
+      const t = hm[1]; TOKEN = t; if (BOX) BOXID = await boxIds(t);
+      const fname = [...(await sha('f:' + t)).slice(0, 8)].map(x => x.toString(16).padStart(2, '0')).join('');
+      const key = (await sha('k:' + t)).slice(0, 16); TKEY = key;
+      const r = await fetch('docs/l/' + fname + '.bin', { cache: 'no-store' });
+      if (!r.ok) throw new Error('gone');
+      const b = new Uint8Array(await r.arrayBuffer());
+      const k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['decrypt']);
+      const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12)));
+      DOCS = SIGN_CORE.unpack(SIGN_CORE.B64U.enc(plain));
+      if (DOCS.some(d => SIGN_TEMPLATES[d.code].encFile)) {
+        const dname = [...(await sha('d:' + t)).slice(0, 8)].map(x => x.toString(16).padStart(2, '0')).join('');
+        const r2 = await fetch('docs/l/' + dname + '.bin', { cache: 'no-store' });
+        if (!r2.ok) throw new Error('gone');
+        const b2 = new Uint8Array(await r2.arrayBuffer());
+        cache['enc:doc'] = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b2.slice(0, 12) }, k, b2.slice(12)));
+      }
+      TWO = SIGN_TEMPLATES[DOCS[0].code].twoStep ? SIGN_TEMPLATES[DOCS[0].code] : null;
+      const seals = TWO && hm[2] ? hm[2].slice(1).split('.') : [];
+      if (seals.length) { // later party (or the lawyer): unlock the signatures made so far
+        if (seals.length > NP()) throw new Error('sig');
+        const done = seals.length === NP(), upto = done ? seals.length - 1 : seals.length;
+        for (let i = 0; i < upto; i++) {
+          const st = decStrokes(await unseal(seals[i], k)), png = strokesPng(st.strokes); if (!png) throw new Error('sig');
+          PS.push(png); PD.push(st.date); PP.push(seals[i]);
+        }
+        STAGE = seals.length + 1;
+        if (done) { // lawyer: all signatures present
+          const sl = decStrokes(await unseal(seals[seals.length - 1], k)); DATE2 = sl.date; SIG = strokesPng(sl.strokes); if (!SIG) throw new Error('sig');
+          DOCS[0].values.r_id = sl.id;
+        }
+      }
+    } else if (h.startsWith('#d')) {
+      DOCS = SIGN_CORE.unpack(h.slice(2));
+    } else { $('intro').textContent = 'הקישור לא נטען. חזרו לוואטסאפ ולחצו שוב על הקישור שעורך הדין שלח.'; return; }
+  } catch (e) { $('intro').textContent = 'הקישור פגום, לא שלם או שפג תוקפו — בקשו מעורך הדין קישור חדש.'; return; }
+  origHref = location.origin + location.pathname.replace(/sign\.html$/, 's') + h; // full link for "copy link", also after a reload
+  try { history.replaceState({ sh: h }, '', location.pathname); } catch (e) {}
+  if (TWO && STAGE < DONE()) PARTY = TWO.parties[STAGE - 1];
+  if (!(TWO && STAGE === DONE())) boxEvent('open'); // stage 3 = the lawyer viewing the finished agreement
+  NEED_ID = SIGN_CORE.needsIdPhoto(DOCS);
+  NO_SIGN = DOCS.every(d => SIGN_TEMPLATES[d.code].noSign);
+  const main = DOCS.filter(d => !SIGN_TEMPLATES[d.code].appendix);
+  $('intro').textContent = 'שלום ' + clientName() + ', ' + (main.length === 1 ? 'זה המסמך לחתימה. עברו עליו' : 'אלה המסמכים לחתימה. עברו עליהם') +
+    (NEED_ID ? ', צלמו בכפתור הצילום את תעודת הזהות מקדימה ואחר כך את הספח (שתי תמונות)' : '') + ', לחצו "חתימה", ואז "שלח לעורך הדין".';
+  $('docs').innerHTML = ''; let n = 0; const L = 'אבגדהוזחטי';
+  DOCS.forEach(d => { const t = SIGN_TEMPLATES[d.code], li = document.createElement('li');
+    li.textContent = t.appendix ? ('נספח ' + L[n++] + "' – " + t.title) : t.title; $('docs').appendChild(li); });
+  if (NEED_ID) $('btn-id').style.display = '';
+  if (NO_SIGN) { $('btn-sign').style.display = 'none'; updateSend();
+    $('intro').textContent = 'שלום ' + clientName() + ', כאן מצרפים רק צילומים, בלי חתימה. לחצי על כפתור הצילום וצלמי את תעודת הזהות מקדימה, אחר כך את הספח, ואז לחצי "שלח לעורך הדין".'; }
+  if (TWO && STAGE === DONE()) {
+    document.querySelector('header h1').textContent = TWO.title + (NP() === 2 ? ' – חתום על ידי שני הצדדים' : ' – חתום על ידי כל הצדדים');
+    const by = [...PD, DATE2].map((d, i) => pName(i) + ' ביום ' + d);
+    $('intro').textContent = (TWO.noun || 'ההסכם') + ' נחתם על ידי ' + by.slice(0, -1).join(', ') + ' ועל ידי ' + by[by.length - 1] + '. לחץ על הכפתור כדי להוריד את הקובץ החתום.';
+    $('btn-sign').style.display = 'none'; $('btn-send').disabled = false; $('btn-send').textContent = '⬇ הורדת ' + (TWO.noun || 'ההסכם') + ' החתום';
+    try { await render(); } catch (e) { toast('שגיאה: ' + e.message, 'err'); } return; }
+  const nextName = () => STAGE < NP() ? firstName(pName(STAGE)) : '', prevName = () => STAGE > 1 ? firstName(pName(STAGE - 2)) : '';
+  const otherName = () => STAGE < NP() ? nextName() : prevName();
+  if (TWO) { PARTY = TWO.parties[STAGE - 1];
+    if (STAGE < NP()) $('btn-send').textContent = '📤 שלח ל' + nextName() + ' לחתימה';
+    document.querySelector('header h1').textContent = TWO.title + ' – חתימה ' + (['ראשונה', 'שנייה', 'שלישית', 'רביעית', 'חמישית'][STAGE - 1] || STAGE); }
+  buildAsk();
+  CHOICES = TWO ? null : (DOCS.map(d => SIGN_TEMPLATES[d.code].choices).find(Boolean) || null);
+  if (CHOICES) { $('choice-label').textContent = CHOICES.label; $('choice-wrap').style.display = 'block';
+    CHOICES.opts.forEach((o, i) => { const lb = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span');
+      r.type = 'radio'; r.name = 'choice'; r.value = String(i); sp.textContent = o.text; lb.appendChild(r); lb.appendChild(sp); $('choice-opts').appendChild(lb);
+      r.onchange = () => { CHOICE = i; document.querySelectorAll('#choice-opts label').forEach((l, k) => l.classList.toggle('on', k === i)); render().catch(() => {}); }; }); }
+  CONFIRM = TWO ? PARTY.confirm : (DOCS.map(d => SIGN_TEMPLATES[d.code].confirm).find(Boolean) || null);
+  const INTRO = TWO ? PARTY.intro.replace(/\{other\}/g, otherName()).replace(/\{next\}/g, nextName()).replace(/\{prev\}/g, prevName()) : (DOCS.map(d => SIGN_TEMPLATES[d.code].intro).find(Boolean) || null);
+  if (CONFIRM) { $('confirm-text').textContent = CONFIRM; $('confirm-wrap').style.display = 'block';
+    if (INTRO) $('intro').textContent = 'שלום ' + clientName() + ', ' + INTRO; else
+    $('intro').textContent = 'שלום ' + clientName() + ', זה המסמך המלא. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בהצהרה ובתצהיר.'; }
+  try { await render(); } catch (e) { toast('שגיאה בטעינת המסמכים: ' + e.message, 'err'); }
+})();
+</script>
+</body>
+</html>
