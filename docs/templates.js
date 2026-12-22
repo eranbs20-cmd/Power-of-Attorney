@@ -1210,7 +1210,7 @@
       sigs: [{ cx: 470, y: 677, w: 120, h: 45 }],
       stamps: [{ cx: 125, y: 677, w: 85 }],
     },
-    // ---- 86: flight-compensation affidavit (FC-1122 layout), A4, single declarant (female) on p2 (index 1):
+    // ---- 86: flight-compensation affidavit (A4 layout), A4, single declarant (female) on p2 (index 1):
     // signature over the line at y 591, auto date on her "תאריך" line, lawyer stamp + auto date in the attestation box.
     86: {
       key: 'flAffR', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה',
