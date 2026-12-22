@@ -1511,6 +1511,21 @@
       sigs: [{ p: 4, cx: 162, y: 349, w: 95, h: 38 }],
       stamps: [{ p: 4, cx: 162, y: 497, w: 68 }],
     },
+    // ---- 106: family-court claim with affidavit and form 3, male declarant (Letter, 12 pages, enc:doc). Client signs the
+    // affidavit (page index 9) and the form 3 declaration (page index 11). The lawyer attests separately: no stamp here.
+    106: {
+      key: 'claimF3M', file: 'enc:doc', encFile: true, title: 'כתב תביעה, תצהיר והרצאת פרטים (טופס 3)',
+      confirm: 'קראתי את כתב התביעה, את התצהיר ואת טופס 3 במלואם, על כל עמודיהם, ואני מאשר שתוכנם נכון.',
+      intro: 'אלה כתב התביעה, התצהיר שלך וטופס 3 (הרצאת פרטים). קרא את כל 12 העמודים בעיון, מההתחלה ועד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם משהו לא נכון או לא ברור, אל תחתום ותכתוב לעורך הדין. אם הכול נכון, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בתצהיר ובטופס 3.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_line', fixed: 'המצהיר אישר, לפני חתימתו, כי קרא את כתב התביעה, את התצהיר ואת טופס 3 במלואם, וכי תוכנם נכון.', signed: true,
+          p: 9, x1: 540, y: 640, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_label', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 9, x1: 540, y: 656, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date', auto: 'date', signed: true, p: 9, x1: 413, y: 656, s: 10.5, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 9, cx: 162, y: 326, w: 95, h: 34 }, { p: 11, cx: 162, y: 554, w: 95, h: 30 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
