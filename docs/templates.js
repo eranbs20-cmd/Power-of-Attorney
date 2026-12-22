@@ -1541,6 +1541,21 @@
       ],
       sigs: [{ p: 6, cx: 162, y: 424, w: 95, h: 34 }],
     },
+    // ---- 108: flight-compensation affidavit, FC-1122 corrected layout (22.12.2026): p2 (index 1) is 595x1151.6;
+    // declarant line at y 879.6 (x 48.8-198.5), lawyer line at y 1086. sign-core measures y with the FIRST page's height
+    // (841.94), so y here = top-y on p2 minus 309.63 (= 1151.57 - 841.94).
+    108: {
+      key: 'flAffR2', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה',
+      confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשרת שתוכנו נכון.',
+      intro: 'זה התצהיר המתוקן לתביעה נגד אל על, עם הנספחים. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס במקום של המצהירה.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'd_lbl', fixed: 'נחתם דיגיטלית ביום', signed: true, p: 1, x1: 198.5, y: 604.4, s: 9, al: 'r', f: 'r' },
+        { k: 'd_date', auto: 'date', signed: true, p: 1, x1: 118, y: 604.4, s: 9, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 1, cx: 123.6, y: 567.9, w: 100, h: 32 }],
+      stamps: [{ p: 1, cx: 140, y: 774.4, w: 62 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
