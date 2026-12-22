@@ -1541,7 +1541,7 @@
       ],
       sigs: [{ p: 6, cx: 162, y: 424, w: 95, h: 34 }],
     },
-    // ---- 108: flight-compensation affidavit, FC-1122 corrected layout (22.12.2026): p2 (index 1) is 595x1151.6;
+    // ---- 108: flight-compensation affidavit, tall-p2 layout: p2 (index 1) is 595x1151.6;
     // declarant line at y 879.6 (x 48.8-198.5), lawyer line at y 1086. sign-core measures y with the FIRST page's height
     // (841.94), so y here = top-y on p2 minus 309.63 (= 1151.57 - 841.94).
     108: {
