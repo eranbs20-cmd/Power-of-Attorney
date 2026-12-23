@@ -1556,6 +1556,21 @@
       sigs: [{ p: 1, cx: 123.6, y: 567.9, w: 100, h: 32 }],
       stamps: [{ p: 1, cx: 140, y: 774.4, w: 62 }],
     },
+    // ---- 109: short response with affidavit, male declarant (Letter, 3 pages, enc:doc). Client signs the affidavit only
+    // (page index 2). The lawyer attests separately at the office: no date and no stamp here.
+    109: {
+      key: 'fullM109', file: 'enc:doc', encFile: true, title: 'תגובה לבית המשפט, כולל תצהיר',
+      confirm: 'קראתי את כל המסמך במלואו, על כל עמודיו, ואני מאשר שתוכן התצהיר נכון.',
+      intro: 'זה המסמך המלא שיוגש לבית המשפט: התגובה, ואחריה התצהיר שלך בעמוד 3. קרא את כל העמודים עד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם הכול נכון, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה תיכנס בתצהיר. אם משהו לא נכון או לא ברור, אל תחתום ותתקשר לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_line', fixed: 'המצהיר אישר, לפני חתימתו, כי קרא את כל המסמך במלואו, על כל עמודיו, וכי תוכן תצהירו נכון.', signed: true,
+          p: 2, x1: 540, y: 640, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_label', fixed: 'תאריך החתימה הדיגיטלית:', signed: true, p: 2, x1: 540, y: 656, s: 10.5, al: 'r', f: 'r' },
+        { k: 'c_date', auto: 'date', signed: true, p: 2, x1: 413, y: 656, s: 10.5, al: 'r', f: 'r' },
+      ],
+      sigs: [{ p: 2, cx: 162, y: 330, w: 95, h: 34 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
