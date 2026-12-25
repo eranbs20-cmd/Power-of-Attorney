@@ -1584,6 +1584,21 @@
       sigs: [{ p: 7, cx: 162, y: 231.9, w: 100, h: 38 }, { p: 11, cx: 214.6, y: 373.3, w: 100, h: 38 }],
       stamps: [{ p: 7, cx: 162, y: 364.4, w: 68 }, { p: 11, cx: 214.6, y: 534.8, w: 68 }],
     },
+    // ---- 111: family-court claim with affidavit and form 3, plus a discovery motion with affidavit and a secrecy waiver,
+    // male declarant (Letter, 18 pages, enc:doc). Client signs page indexes 10, 12, 16, 17. The lawyer attests separately.
+    111: {
+      key: 'claimF3Disc', file: 'enc:doc', encFile: true, title: 'כתב תביעה, הרצאת פרטים, בקשה לגילוי מסמכים וכתב ויתור על סודיות',
+      confirm: 'קראתי את כל המסמכים במלואם, על כל 18 העמודים, ואני מאשר שתוכנם נכון.',
+      intro: 'כאן 4 מסמכים ברצף: כתב התביעה והתצהיר שלך (עמודים 1 עד 11), הרצאת פרטים (12 ו-13), בקשה לגילוי מסמכים והתצהיר שלך (14 עד 17), וכתב ויתור על סודיות כדי שעורך הדין יקבל את המסמכים הכספיים שלך (18). קרא הכול בעיון, מההתחלה ועד הסוף (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אם משהו לא נכון או לא ברור, אל תחתום ותתקשר לעורך הדין. אם הכול נכון, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". החתימה והתאריך ייכנסו לבד בכל המקומות.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'l_date1', auto: 'date', signed: true, p: 10, x0: 443.4, x1: 503.8, y: 296.2, s: 11, f: 'r', white: [443, 286, 504.2, 300] },
+        { k: 'l_date0', auto: 'date', signed: true, p: 11, x0: 443.4, x1: 503.8, y: 101.9, s: 11, f: 'r', white: [466, 92, 504.2, 106] },
+        { k: 'l_date2', auto: 'date', signed: true, p: 16, x0: 443.4, x1: 503.8, y: 319.9, s: 11, f: 'r', white: [443, 309.7, 504.2, 323.7] },
+        { k: 'l_date3', auto: 'date', signed: true, p: 17, x0: 443.4, x1: 503.8, y: 300.2, s: 11, f: 'r', white: [443, 290, 504.2, 304] },
+      ],
+      sigs: [{ p: 10, cx: 162, y: 327, w: 95, h: 34 }, { p: 12, cx: 162, y: 555, w: 95, h: 30 }, { p: 16, cx: 162, y: 350.7, w: 95, h: 34 }, { p: 17, cx: 162, y: 331, w: 95, h: 34 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
