@@ -57,11 +57,21 @@
   // getBytes(path) -> ArrayBuffer/Uint8Array ; sig: PNG/JPEG bytes or null ; dateStr: dd/mm/yyyy
   // extra.idPhoto: JPEG/PNG bytes of the client's ID (for templates with idPhoto)
   const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י'];
+  // Affidavits: the lawyer's attestation (name, dates, stamp) is never printed when the client signs. Only the places are
+  // recorded (PDF keywords "LawyerFields=[...]", plus "LawyerAttest=1"); the office fills them in after the lawyer
+  // confirms how the declarant appeared before him and was identified. Convention: attestation fields are l_name, l_date, l_date1-9.
+  const isLawyerField = f => /^l_(name|date[1-9]?)$/.test(f.k || '');
+  function isAffidavit(t) {
+    if (/מסמך פנימי/.test(t.title || '')) return false;
+    const conf = [t.confirm, ...(t.parties || []).map(q => q.confirm)].join(' ');
+    return /תצהיר/.test(t.title || '') || /תצהיר/.test(conf) || (t.fields || []).some(isLawyerField);
+  }
   function needsIdPhoto(docs) { return docs.some(d => T[d.code].idPhoto); }
   async function build(PDFLib, fontkit, getBytes, docs, sig, dateStr, extra) {
     extra = extra || {};
     let nApp = 0;
-    const STAMP_SPOTS = [];
+    const STAMP_SPOTS = [], LAWYER_FIELDS = [];
+    let attest = false;
     const out = await PDFLib.PDFDocument.create();
     out.registerFontkit(fontkit);
     const fb = await out.embedFont(await getBytes('Heebo-Bold.ttf'));
@@ -107,7 +117,18 @@
       const pages = await out.copyPages(src, src.getPageIndices());
       pages.forEach(p => out.addPage(p));
       const page = pages[0]; const H = page.getHeight();
+      const aff = isAffidavit(t), first = out.getPageCount() - pages.length, n2 = v => +v.toFixed(2);
+      if (aff) attest = true;
       for (const f of t.fields) {
+        if (aff && isLawyerField(f)) { // PDF-space box of the first page's height, like the stamps
+          const o = { p: first + (f.p || 0), t: f.k === 'l_name' ? 'name' : 'date', y: n2(H - f.y), s: f.s || 10, al: f.al || 'c' };
+          if (f.x0 != null) o.x0 = f.x0;
+          if (f.x1 != null) o.x1 = f.x1;
+          if (f.f !== 'r') o.b = 1;
+          if (f.white) o.w = [f.white[0], n2(H - f.white[3]), f.white[2], n2(H - f.white[1])];
+          LAWYER_FIELDS.push(o);
+          continue;
+        }
         if (f.hidden || (f.signed && !sigImg) || (f.final && !extra.complete)) continue;
         const raw = f.fixed || (f.auto === 'date' ? dateStr : d.values[f.k]);
         if (!raw) continue;
@@ -156,10 +177,14 @@
         pages[s.p || 0].drawImage(sigImg, { x: s.cx - w / 2, y: H - s.y, width: w, height: h });
       }
     }
-    if (STAMP_SPOTS.length) out.setKeywords(['LawyerStamps=' + JSON.stringify(STAMP_SPOTS)]);
+    const kw = [];
+    if (STAMP_SPOTS.length) kw.push('LawyerStamps=' + JSON.stringify(STAMP_SPOTS));
+    if (LAWYER_FIELDS.length) kw.push('LawyerFields=' + JSON.stringify(LAWYER_FIELDS));
+    if (attest) kw.push('LawyerAttest=1');
+    if (kw.length) out.setKeywords(kw);
     return await out.save();
   }
-  const api = { pack, unpack, build, rtl, B64U, needsIdPhoto };
+  const api = { pack, unpack, build, rtl, B64U, needsIdPhoto, isAffidavit };
   root.SIGN_CORE = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
