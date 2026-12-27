@@ -1807,6 +1807,30 @@
       ],
       sigs: [{ p: 10, cx: 162, y: 327, w: 95, h: 34 }, { p: 12, cx: 162, y: 555, w: 95, h: 30 }, { p: 16, cx: 162, y: 350.7, w: 95, h: 34 }, { p: 17, cx: 162, y: 331, w: 95, h: 34 }, { p: 20, cx: 162, y: 267.9, w: 95, h: 34 }, { p: 21, cx: 162, y: 257.9, w: 95, h: 34 }],
     },
+    // ---- 122: affidavit, one signer (f), tall second page (1002pt). Attestation is filled at the office.
+    122: {
+      key: 'flAff1F', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה',
+      confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשרת שתוכנו נכון.',
+      intro: 'זה התצהיר המתוקן לתביעה נגד אל על, עם הנספחים. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון, אל תחתמי ותכתבי לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'd_date', auto: 'date', signed: true, p: 1, x0: 455, x1: 523, y: 590.6, s: 10.5, f: 'r' },
+      ],
+      sigs: [{ p: 1, cx: 93, y: 610.4, w: 100, h: 32 }],
+      stamps: [{ p: 1, cx: 105.7, y: 807.9, w: 62 }],
+    },
+    // ---- 123: affidavit, one signer (m), tall second page (1002pt). Attestation is filled at the office.
+    123: {
+      key: 'flAff1M', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה',
+      confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשר שתוכנו נכון.',
+      intro: 'זה התצהיר המתוקן לתביעה נגד אל על, עם הנספחים. קרא את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון, אל תחתום ותכתוב לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'd_date', auto: 'date', signed: true, p: 1, x0: 455, x1: 523, y: 590.6, s: 10.5, f: 'r' },
+      ],
+      sigs: [{ p: 1, cx: 93, y: 610.4, w: 100, h: 32 }],
+      stamps: [{ p: 1, cx: 105.7, y: 807.9, w: 62 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
