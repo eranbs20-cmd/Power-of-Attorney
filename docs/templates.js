@@ -1790,6 +1790,23 @@
       sigs: [],
       stamps: [{ p: 0, cx: 120, y: 751, w: 62 }, { p: 1, cx: 120, y: 751, w: 62 }],
     },
+    // ---- 121: family-court claim, affidavit and form 3, discovery motion, secrecy waiver, preservation motion with affidavit and
+    // undertaking (Letter, 22 pages, enc:doc). One signature, six places. Signed during a video call; the lawyer attests separately.
+    121: {
+      key: 'claimSet22Video', file: 'enc:doc', encFile: true, title: 'כתב תביעה ושתי בקשות, כולל תצהירים',
+      confirm: 'קראתי את כל המסמכים במלואם, על כל 22 העמודים, ואני מאשר שתוכנם נכון. אני חותם עכשיו, בזמן שיחת הווידאו עם עורך הדין.',
+      intro: 'כאן כתב התביעה והתצהיר שלך (עמודים 1 עד 11), הרצאת פרטים (12 ו-13), בקשה לגילוי מסמכים והתצהיר שלך (14 עד 17), כתב ויתור על סודיות כדי שעורך הדין יקבל את המסמכים הכספיים שלך (18), ובקשה לשמירת זכויות עם תצהיר והתחייבות (19 עד 22). שים לב, בעמוד 22 אתה מתחייב לפצות על נזק אם הצו יינתן ואחר כך יבוטל. קרא הכול לפני שיחת הווידאו (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך). אל תחתום לפני השיחה. בזמן השיחה, כשעורך הדין יבקש, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון או לא ברור, אל תחתום ואמור זאת לעורך הדין. החתימה והתאריך ייכנסו לבד בכל המקומות.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'sign_date1', auto: 'date', signed: true, p: 10, x0: 443.4, x1: 503.8, y: 296.2, s: 11, f: 'r', white: [443, 286.0, 504.2, 300.0] },
+        { k: 'sign_date2', auto: 'date', signed: true, p: 11, x0: 443.4, x1: 503.8, y: 101.9, s: 11, f: 'r', white: [466, 92.0, 504.2, 106.0] },
+        { k: 'sign_date3', auto: 'date', signed: true, p: 16, x0: 443.4, x1: 503.8, y: 319.9, s: 11, f: 'r', white: [443, 309.7, 504.2, 323.7] },
+        { k: 'sign_date4', auto: 'date', signed: true, p: 17, x0: 443.4, x1: 503.8, y: 300.2, s: 11, f: 'r', white: [443, 290.0, 504.2, 304.0] },
+        { k: 'sign_date5', auto: 'date', signed: true, p: 20, x0: 443.4, x1: 503.8, y: 237.1, s: 11, f: 'r', white: [443, 226.9, 504.2, 240.9] },
+        { k: 'sign_date6', auto: 'date', signed: true, p: 21, x0: 443.4, x1: 503.8, y: 227.1, s: 11, f: 'r', white: [443, 216.9, 504.2, 230.9] },
+      ],
+      sigs: [{ p: 10, cx: 162, y: 327, w: 95, h: 34 }, { p: 12, cx: 162, y: 555, w: 95, h: 30 }, { p: 16, cx: 162, y: 350.7, w: 95, h: 34 }, { p: 17, cx: 162, y: 331, w: 95, h: 34 }, { p: 20, cx: 162, y: 267.9, w: 95, h: 34 }, { p: 21, cx: 162, y: 257.9, w: 95, h: 34 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
