@@ -1739,6 +1739,23 @@
       sigs: [],
       stamps: [{ p: 1, cx: 105.7, y: 807.9, w: 62 }],
     },
+    // ---- 125: like 122 (one signer, f), but the signature goes to the lawyer inside a WhatsApp link - no file to attach.
+    125: {
+      key: 'flAff1FL', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה', twoStep: true,
+      noun: 'התצהיר', nounTo: 'לתצהיר',
+      parties: [
+        { k: 'name', g: 'f',
+          intro: 'זה התצהיר המתוקן לתביעה נגד אל על, עם הנספחים. קראי את כל העמודים (אפשר לפתוח במסך מלא בכפתור שמתחת למסמך), סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". ייפתח וואטסאפ עם הודעה מוכנה, ונשאר רק ללחוץ על השליחה. אם משהו לא נכון, אל תחתמי ותכתבי לעורך הדין.',
+          confirm: 'קראתי את התצהיר במלואו, על כל עמודיו, ואני מאשרת שתוכנו נכון.',
+          sigs: [{ p: 1, cx: 93, y: 610.4, w: 100, h: 32 }] },
+      ],
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'd_date', auto: 'date', final: true, p: 1, x0: 455, x1: 523, y: 590.6, s: 10.5, f: 'r' },
+      ],
+      sigs: [],
+      stamps: [{ p: 1, cx: 105.7, y: 807.9, w: 62 }],
+    },
     124: {
       key: 'flAffFF', file: 'enc:doc', encFile: true, title: 'תצהיר דרישת פיצוי - ביטול טיסה', twoStep: true,
       noun: 'התצהיר', nounTo: 'לתצהיר',

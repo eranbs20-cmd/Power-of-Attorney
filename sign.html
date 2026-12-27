@@ -174,7 +174,7 @@
 
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/fontkit.umd.min.js"></script>
-<script src="docs/templates.js?v=123"></script>
+<script src="docs/templates.js?v=124"></script>
 <script src="docs/sign-core.js?v=18"></script>
 <script>
 const LAWYER_WA = '972522499887';
@@ -499,7 +499,7 @@ async function prepareTwo() {
   } else {
     const rid = DOCS[0].values.r_id || '';
     const link = BASE_LINK() + TOKEN + prior + '.' + await seal(encStrokes(today(), rid));
-    PREP = { link, url: 'https://wa.me/' + LAWYER_WA + '?text=', msg: 'שלום עו"ד בן שושן,\n' + allNames() + ' חתמו על ' + TWO.title + '. זה הקישור ' + (TWO.nounTo || 'להסכם') + ' החתום:\n' + link };
+    PREP = { link, url: 'https://wa.me/' + LAWYER_WA + '?text=', msg: 'שלום עו"ד בן שושן,\n' + allNames() + (NP() === 1 ? (TWO.parties[0].g === 'f' ? ' חתמה על ' : ' חתם על ') : ' חתמו על ') + TWO.title + '. זה הקישור ' + (TWO.nounTo || 'להסכם') + ' החתום:\n' + link };
   }
   FWD = PREP.msg;
 }
@@ -647,16 +647,16 @@ $('wv-copy').onclick = () => { try { navigator.clipboard.writeText(origHref); } 
   if (NO_SIGN) { $('btn-sign').style.display = 'none'; updateSend();
     $('intro').textContent = 'שלום ' + clientName() + ', כאן מצרפים רק צילומים, בלי חתימה. לחצי על כפתור הצילום וצלמי את תעודת הזהות מקדימה, אחר כך את הספח, ואז לחצי "שלח לעורך הדין".'; }
   if (TWO && STAGE === DONE()) {
-    document.querySelector('header h1').textContent = TWO.title + (NP() === 2 ? ' – חתום על ידי שני הצדדים' : ' – חתום על ידי כל הצדדים');
+    document.querySelector('header h1').textContent = TWO.title + (NP() === 1 ? ' – חתום' : NP() === 2 ? ' – חתום על ידי שני הצדדים' : ' – חתום על ידי כל הצדדים');
     const by = [...PD, DATE2].map((d, i) => pName(i) + ' ביום ' + d);
-    $('intro').textContent = (TWO.noun || 'ההסכם') + ' נחתם על ידי ' + by.slice(0, -1).join(', ') + ' ועל ידי ' + by[by.length - 1] + '. לחץ על הכפתור כדי להוריד את הקובץ החתום.';
+    $('intro').textContent = (TWO.noun || 'ההסכם') + ' נחתם על ידי ' + (by.length > 1 ? by.slice(0, -1).join(', ') + ' ועל ידי ' : '') + by[by.length - 1] + '. לחץ על הכפתור כדי להוריד את הקובץ החתום.';
     $('btn-sign').style.display = 'none'; $('btn-send').disabled = false; $('btn-send').textContent = '⬇ הורדת ' + (TWO.noun || 'ההסכם') + ' החתום';
     try { await render(); } catch (e) { toast('שגיאה: ' + e.message, 'err'); } return; }
   const nextName = () => STAGE < NP() ? firstName(pName(STAGE)) : '', prevName = () => STAGE > 1 ? firstName(pName(STAGE - 2)) : '';
   const otherName = () => STAGE < NP() ? nextName() : prevName();
   if (TWO) { PARTY = TWO.parties[STAGE - 1];
     if (STAGE < NP()) $('btn-send').textContent = '📤 שלח ל' + nextName() + ' לחתימה';
-    document.querySelector('header h1').textContent = TWO.title + ' – חתימה ' + (['ראשונה', 'שנייה', 'שלישית', 'רביעית', 'חמישית'][STAGE - 1] || STAGE); }
+    if (NP() > 1) document.querySelector('header h1').textContent = TWO.title + ' – חתימה ' + (['ראשונה', 'שנייה', 'שלישית', 'רביעית', 'חמישית'][STAGE - 1] || STAGE); }
   buildAsk();
   CHOICES = TWO ? null : (DOCS.map(d => SIGN_TEMPLATES[d.code].choices).find(Boolean) || null);
   if (CHOICES) { $('choice-label').textContent = CHOICES.label; $('choice-wrap').style.display = 'block';
