@@ -1889,6 +1889,31 @@
       sigs: [{ p: 1, cx: 93, y: 610.4, w: 100, h: 32 }],
       stamps: [{ p: 1, cx: 105.7, y: 807.9, w: 62 }],
     },
+    // ---- 127-128: one-page affidavit signed at the office in front of the lawyer (woman / man).
+    127: {
+      key: 'affOffF', file: 'enc:doc', encFile: true, title: 'תצהיר לבית המשפט',
+      confirm: 'קראתי את התצהיר במלואו, ואני מאשרת שתוכנו נכון.',
+      intro: 'זה התצהיר לחתימה במשרד, בנוכחות עורך הדין. קראי אותו במלואו, סמני את תיבת האישור, לחצי "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון, אל תחתמי ותאמרי לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_date', auto: 'date', signed: true, x0: 443, x1: 527, y: 367, s: 11, f: 'r' },
+        { k: 'l_date1', auto: 'date', signed: true, x0: 201, x1: 280, y: 449.5, s: 11, f: 'r' },
+      ],
+      sigs: [{ cx: 162, y: 369, w: 100, h: 36 }],
+      stamps: [{ cx: 162, y: 534, w: 68 }],
+    },
+    128: {
+      key: 'affOffM', file: 'enc:doc', encFile: true, title: 'תצהיר לבית המשפט',
+      confirm: 'קראתי את התצהיר במלואו, ואני מאשר שתוכנו נכון.',
+      intro: 'זה התצהיר לחתימה במשרד, בנוכחות עורך הדין. קרא אותו במלואו, סמן את תיבת האישור, לחץ "חתימה" ואז "שלח לעורך הדין". אם משהו לא נכון, אל תחתום ותאמר לעורך הדין.',
+      fields: [
+        { k: 'name', hidden: true },
+        { k: 'c_date', auto: 'date', signed: true, x0: 443, x1: 527, y: 331, s: 11, f: 'r' },
+        { k: 'l_date1', auto: 'date', signed: true, x0: 194, x1: 273, y: 413.5, s: 11, f: 'r' },
+      ],
+      sigs: [{ cx: 162, y: 333, w: 100, h: 36 }],
+      stamps: [{ cx: 162, y: 498, w: 68 }],
+    },
   };
   root.SIGN_TEMPLATES = T;
   if (typeof module !== 'undefined') module.exports = T;
